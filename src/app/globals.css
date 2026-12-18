@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-orange: #ff6600;
+  --color-action: #d64000;
+  --color-pressed: #b33600;
+  --color-tint: #fff3ec;
+  --color-ink: #222222;
+  --color-muted: #666666;
+  --color-line: #e5e5e5;
+  --color-field: #bbbbbb;
+  --color-page: #f7f7f7;
+  --color-trust: #0b5cad;
+  --color-error: #b3261e;
+
+  --color-status-grey-bg: #f0f0f0;
+  --color-status-grey-text: #555555;
+  --color-status-yellow-bg: #fff6dc;
+  --color-status-yellow-text: #8a5a00;
+  --color-status-orange-bg: #fff3ec;
+  --color-status-orange-text: #b33600;
+  --color-status-blue-bg: #eaf2fb;
+  --color-status-blue-text: #0b5cad;
+  --color-status-green-bg: #e9f7ef;
+  --color-status-green-text: #0a7a3d;
+  --color-status-red-bg: #fdecea;
+  --color-status-red-text: #b3261e;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-car-white: #e7e7e5;
+  --color-car-blue: #46607a;
+  --color-car-black: #2b2b2e;
+  --color-car-red: #b5432f;
+  --color-car-grey: #c7c7c5;
+  --color-car-orange: #e2641f;
+  --color-car-green: #5c6b4a;
+  --color-car-silver: #c9cbcc;
+  --color-car-glass: #2a3138;
+  --color-car-shade: #00000022;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+* {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
