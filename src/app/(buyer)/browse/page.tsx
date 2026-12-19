@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { MagnifyingGlass, Heart, CaretRight } from "@phosphor-icons/react/dist/ssr";
+import { MagnifyingGlass, Heart, CaretRight, Package } from "@phosphor-icons/react/dist/ssr";
 import { useAllProducts, useCategoryCounts } from "@/store/selectors";
 import type { CategoryId } from "@/data/products";
 import blurMap from "@/data/blur-placeholders.json";
@@ -57,9 +57,11 @@ export default function BrowsePage() {
             const blurDataURL = photo ? (blurMap as Record<string, string>)[photo] : undefined;
             return (
               <Link key={t.id} href={t.href} className="flex items-center gap-4 py-4 border-b border-line">
-                <div className="relative w-16 h-16 bg-page shrink-0 overflow-hidden">
-                  {photo && (
+                <div className="relative w-16 h-16 bg-page shrink-0 overflow-hidden flex items-center justify-center">
+                  {photo ? (
                     <Image src={photo} alt="" fill sizes="64px" placeholder={blurDataURL ? "blur" : "empty"} blurDataURL={blurDataURL} className="object-cover" />
+                  ) : (
+                    <Package size={28} className="text-muted" />
                   )}
                 </div>
                 <div className="flex-1">
@@ -79,9 +81,11 @@ export default function BrowsePage() {
             const blurDataURL = photo ? (blurMap as Record<string, string>)[photo] : undefined;
             return (
               <Link key={t.id} href={t.href} className="bg-page flex flex-col hover:outline hover:outline-1 hover:outline-ink">
-                <div className="relative h-36 bg-white overflow-hidden">
-                  {photo && (
+                <div className="relative h-36 bg-white overflow-hidden flex items-center justify-center">
+                  {photo ? (
                     <Image src={photo} alt="" fill sizes="25vw" placeholder={blurDataURL ? "blur" : "empty"} blurDataURL={blurDataURL} className="object-cover" />
+                  ) : (
+                    <Package size={40} className="text-muted" />
                   )}
                 </div>
                 <div className="p-5">

@@ -249,7 +249,7 @@ export default function CategoryPage({ params }: { params: Promise<{ category: C
 
           {sorted.length === 0 ? (
             <div className="py-16 text-center">
-              <p className="font-bold text-ink mb-1">No {category} match these filters.</p>
+              <p className="font-bold text-ink mb-1">No {TITLES[category].toLowerCase()} match these filters.</p>
               {relaxSuggestion && (
                 <button
                   onClick={() =>

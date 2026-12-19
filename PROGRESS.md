@@ -253,6 +253,52 @@ not just dropped in:
   `cars`/`parts`/`cosmetics` — added `banners` so these (and the
   existing banner photos) get one too.
 
+## Phase 8 — pre-delivery audit (done)
+
+A full pass over every route (390/1440px, console/HTTP-error sweep) before
+handing the app to the client turned up a handful of real bugs, now fixed:
+
+- [x] Requesting a quotation while already signed in still pushed through
+      the old v1 "create an account" interstitial (`/account/create`),
+      which also never called `setSignedIn`, so the header kept showing
+      "Log in" after a buyer had just "created an account". Signed-in
+      buyers now submit straight through to `/request/sent`; the
+      interstitial (still used for signed-out buyers) now signs them in
+      too.
+- [x] `/orders/[id]/pay` read `order.amountReceived` as the amount *due*,
+      which is only populated once an order exists past acceptance — for
+      an order in any other status it silently showed "USD 0". It now
+      redirects to the order detail page unless `status === "Accepted"`
+      (mirrors the "Pay" button's own condition on the orders list, so
+      this is only reachable by a stale link/bookmark, but it's cheap to
+      guard).
+      Same page's hardcoded "Add tracking" page did the same for any
+      order that already had tracking — it showed a hardcoded "Paid"
+      badge and today+34-days dates regardless of the order's real
+      status or stored tracking, and offered a re-submittable "Mark as
+      shipped" form. It now shows a genuine read-only view (real status,
+      real stored ship/tracking/dates) when tracking already exists.
+- [x] Two dead buttons ("Download the statement" on seller earnings,
+      "Download the invoice" on the pay page) did nothing when clicked.
+      Both now generate and download a real file (CSV / plain text)
+      client-side from the actual order data.
+- [x] The "Other products" tile (browse page, both the mobile row and
+      desktop grid) rendered as a blank white box since that category has
+      zero verified-photo products — added a `Package` icon fallback,
+      matching the pattern already used on `/seller/add`'s category step.
+- [x] The empty-catalogue message interpolated the raw category id
+      ("No other match these filters.") instead of its title — now reads
+      "No other products match these filters."
+- [x] Everything else checked out: full demo flow, all 15 ports/flags,
+      every admin/seller/buyer page, 0 console errors and 0 horizontal
+      overflow at 390/1440px across every route.
+
+**Still worth a decision before sending this out:** `/kit` is a leftover
+internal style-guide page (colour tokens, button/status states) — nothing
+links to it, but it's reachable by URL and reads as an obvious dev tool if
+the client stumbles onto it. Worth removing or gating before delivery
+unless you want to keep it around for yourself.
+
 ## Still not redesigned (layout/icons, not photos)
 
 The old hand-rolled `components/icons/Icons.tsx` (back arrows, camera,

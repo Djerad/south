@@ -15,6 +15,7 @@ export default function CreateAccountPage() {
   const setDraftRequest = useUiStore((s) => s.setDraftRequest);
   const setLastQuoteId = useUiStore((s) => s.setLastQuoteId);
   const submitQuoteRequest = useDemoStore((s) => s.submitQuoteRequest);
+  const setSignedIn = useDemoStore((s) => s.setSignedIn);
 
   const [mode, setMode] = useState<"create" | "signin">("create");
   const [password, setPassword] = useState("safetrading");
@@ -33,6 +34,7 @@ export default function CreateAccountPage() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    setSignedIn(true);
     const id = submitQuoteRequest({
       productId: draft.productId,
       quantity: draft.quantity,

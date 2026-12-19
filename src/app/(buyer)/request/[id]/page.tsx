@@ -22,7 +22,10 @@ export default function RequestQuotationPage({ params }: { params: Promise<{ id:
   const router = useRouter();
   const globalPort = useDemoStore((s) => s.portId);
   const globalShipping = useDemoStore((s) => s.shippingMethod);
+  const signedIn = useDemoStore((s) => s.signedIn);
+  const submitQuoteRequest = useDemoStore((s) => s.submitQuoteRequest);
   const setDraftRequest = useUiStore((s) => s.setDraftRequest);
+  const setLastQuoteId = useUiStore((s) => s.setLastQuoteId);
 
   const [portId, setPortId] = useState(globalPort);
   const [shippingMethod, setShippingMethod] = useState<"roro" | "container">(
@@ -47,6 +50,21 @@ export default function RequestQuotationPage({ params }: { params: Promise<{ id:
       setPhoneError("Add the country code, for example +971");
       return;
     }
+
+    if (signedIn) {
+      const quoteId = submitQuoteRequest({
+        productId: product.id,
+        quantity: qty,
+        portId,
+        shippingMethod,
+        buyer: { name, company, email, phone, city: "Dubai", country: "UAE" },
+        message: message || undefined,
+      });
+      setLastQuoteId(quoteId);
+      router.push("/request/sent");
+      return;
+    }
+
     setDraftRequest({
       productId: product.id,
       quantity: qty,

@@ -4,8 +4,27 @@ import { IconDownload } from "@/components/icons/Icons";
 import { StatusLabel } from "@/components/ui/StatusLabel";
 import { useSellerOrders, useAllProducts } from "@/store/selectors";
 import { sellerCommission, formatUSD } from "@/lib/pricing";
-import { totalToPort } from "@/data/products";
+import { totalToPort, type Product } from "@/data/products";
 import { formatDate } from "@/data/today";
+import type { Order } from "@/data/orders";
+
+function downloadStatement(orders: Order[], products: Product[]) {
+  const header = ["Order", "Product", "Country", "Status", "Sale price", "Commission", "You receive"];
+  const rows = orders.map((o) => {
+    const product = products.find((p) => p.id === o.productId);
+    const goods = product ? totalToPort(product, o.portId, o.shippingMethod, o.quantity).goods : 0;
+    const commission = sellerCommission(goods);
+    return [o.id, product?.title ?? "", o.buyer.country, o.status, goods.toFixed(2), commission.toFixed(2), (goods - commission).toFixed(2)];
+  });
+  const csv = [header, ...rows].map((r) => r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "safe-trading-earnings-statement.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
 const SELLER_ID = "demo-motors";
 
@@ -62,7 +81,10 @@ export default function SellerEarningsPage() {
         })}
       </div>
 
-      <button className="w-full h-12 border border-ink font-bold flex items-center justify-center gap-2">
+      <button
+        onClick={() => downloadStatement(orders, products)}
+        className="w-full h-12 border border-ink font-bold flex items-center justify-center gap-2"
+      >
         <IconDownload className="w-5 h-5" /> Download the statement
       </button>
     </div>

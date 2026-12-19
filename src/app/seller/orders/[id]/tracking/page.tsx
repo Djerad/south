@@ -29,6 +29,42 @@ export default function AddTrackingPage({ params }: { params: Promise<{ id: stri
   if (!order || !product) return <div className="p-6 text-muted">Order not found.</div>;
   const port = getPort(order.portId);
 
+  if (order.tracking) {
+    const t = order.tracking;
+    return (
+      <div>
+        <div className="flex items-center justify-between h-14 px-4 border-b border-line lg:hidden">
+          <h1 className="text-lg font-bold">Tracking</h1>
+          <button onClick={() => router.back()} aria-label="Close">
+            <IconClose className="w-5 h-5" />
+          </button>
+        </div>
+
+        <div className="max-w-[640px] mx-auto px-4 lg:px-6 py-6">
+          <div className="flex items-center gap-3 bg-page p-4 mb-6">
+            <div className="relative w-16 h-16 shrink-0 overflow-hidden"><ProductPhoto product={product} sizes="64px" /></div>
+            <div>
+              <p className="font-bold text-ink">{product.title}</p>
+              <p className="text-muted text-[13px]">{order.id}, to {port.city}, {port.country}</p>
+              <StatusLabel status={order.status} className="mt-1" />
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <Field label="Shipping company" defaultValue={t.shippingCompany} readOnly />
+            <Field label="Ship" defaultValue={t.ship} readOnly />
+            <Field label="Tracking number" defaultValue={t.trackingNumber} readOnly />
+            <div className="grid grid-cols-2 gap-4">
+              <Field label="Left Incheon" defaultValue={formatDate(t.leftOffset)} readOnly />
+              <Field label="Expected arrival" defaultValue={formatDate(t.arrivalOffset)} readOnly />
+            </div>
+            <p className="text-[13px] text-muted">Tracking was already sent to the buyer.</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     sellerAddTracking(order.id, {

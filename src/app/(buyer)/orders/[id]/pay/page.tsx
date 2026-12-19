@@ -1,6 +1,6 @@
 "use client";
 
-import { use } from "react";
+import { use, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { StepBar, StepDots } from "@/components/ui/StepProgress";
 import { IconCopy, IconCamera, IconDownload, IconChevronLeft, IconCheck } from "@/components/icons/Icons";
@@ -9,6 +9,31 @@ import { useHideBottomBar } from "@/store/useUiStore";
 import { getPort } from "@/data/ports";
 import { formatUSD } from "@/lib/pricing";
 import { orderStepIndex } from "@/lib/steps";
+import type { Order } from "@/data/orders";
+
+function downloadInvoice(order: Order, amount: number, city: string) {
+  const lines = [
+    "SAFE TRADING — invoice",
+    "",
+    `Order: ${order.id}`,
+    `Billed to: ${order.buyer.name}${order.buyer.company ? `, ${order.buyer.company}` : ""}`,
+    `Destination: ${city}, ${order.buyer.country}`,
+    "",
+    `Amount due: USD ${formatUSD(amount)}`,
+    "",
+    "Pay by bank transfer to SAFE TRADING (demo), Demo Bank, Incheon.",
+    `Write "${order.id}" as the transfer reference.`,
+    "",
+    "This is a demo document. No real invoice is issued.",
+  ];
+  const blob = new Blob([lines.join("\r\n")], { type: "text/plain;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `safe-trading-invoice-${order.id}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
 export default function PayPage({ params }: { params: Promise<{ id: string }> }) {
   useHideBottomBar();
@@ -17,7 +42,12 @@ export default function PayPage({ params }: { params: Promise<{ id: string }> })
   const order = useDemoStore((s) => s.orders.find((o) => o.id === id));
   const buyerUploadReceipt = useDemoStore((s) => s.buyerUploadReceipt);
 
+  useEffect(() => {
+    if (order && order.status !== "Accepted") router.replace(`/orders/${id}`);
+  }, [order, id, router]);
+
   if (!order) return <div className="p-6 text-muted">Order not found.</div>;
+  if (order.status !== "Accepted") return null;
   const port = getPort(order.portId);
   const amount = order.amountReceived ?? 0;
 
@@ -84,7 +114,10 @@ export default function PayPage({ params }: { params: Promise<{ id: string }> })
             <IconCamera className="w-5 h-5" /> Add the transfer receipt
           </button>
         )}
-        <button className="w-full h-12 border border-ink font-bold flex items-center justify-center gap-2">
+        <button
+          onClick={() => downloadInvoice(order, amount, port.city)}
+          className="w-full h-12 border border-ink font-bold flex items-center justify-center gap-2"
+        >
           <IconDownload className="w-5 h-5" /> Download the invoice
         </button>
       </div>
