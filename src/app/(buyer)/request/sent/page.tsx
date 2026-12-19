@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/Button";
 import { IconClose } from "@/components/icons/Icons";
-import { ProductImage } from "@/components/product/ProductImage";
+import { ProductPhoto } from "@/components/media/ProductPhoto";
 import { useDemoStore } from "@/store/useDemoStore";
 import { useHideBottomBar, useUiStore } from "@/store/useUiStore";
 import { useProduct } from "@/store/selectors";
@@ -60,7 +60,7 @@ export default function RequestSentPage() {
         <p className="text-muted mb-6">A copy is in your inbox, {CURRENT_BUYER.email}.</p>
 
         <div className="flex items-center gap-3 bg-page p-3 mb-6">
-          <ProductImage product={product} className="w-16 h-16" />
+          <div className="relative w-16 h-16 overflow-hidden"><ProductPhoto product={product} sizes="64px" /></div>
           <div>
             <p className="font-bold text-ink">{product.title}</p>
             <p className="text-[13px] text-muted">

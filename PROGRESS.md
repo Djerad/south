@@ -63,19 +63,36 @@ are no longer the target. This tracks the redesign instead, against the
 - [x] Account: company header with flag, real saved-products photo grid,
       settings/help sections with Phosphor icons
 
-## Not yet redesigned (still on the v1 look / old components)
+## Phase 3 — real photos everywhere (done, by request)
 
-Per the brief's own phasing, these come after sections 1–2 above and
-haven't been touched this pass: `/login`, `/signup`, `/verify`,
-`/forgot-password` (don't exist yet), the product page (`/p/[id]`, still
-uses the old `ProductImage`/condition-map-free layout), Quotes list/detail
-(no side-by-side comparison yet), seller pages (dashboard, listings, add
-product, orders, tracking, earnings — still the old icon set), and the
-admin approvals/quotations/payments/log sub-pages (functional, real data,
-but not yet reskinned with real photos + Phosphor + the new table/chart
-treatment). `Car.tsx`, `src/components/product/icons.tsx` and the old
-`Icons.tsx` stay until every page using them is migrated — deleting them
-now would break those pages.
+Every remaining page that still showed a drawn car/part/cosmetic now shows
+the real photo instead, via the same `ProductPhoto` component used since
+Phase 1: product page gallery + thumbnails, quotes list/detail, request/
+request-sent, seller listings/orders/dashboard "to do"/add-tracking, admin
+approvals (including the photo-condition grid)/quotations builder/payments
+confirm, and the two category pickers that used to draw a car/part/
+cosmetic icon (`/browse` tiles, the seller "Add a product" category step —
+both now show one real representative photo per category, and an honest
+empty tile for "Other", since no real other-product photo exists).
+
+`ProductImage.tsx`, `Car.tsx` and `components/product/icons.tsx` had zero
+remaining imports after this pass, so they're **deleted** — not just
+unused. The brief's "delete the drawn cars, products" is done for every
+product photo in the app.
+
+## Still not redesigned (layout/icons, not photos)
+
+The old hand-rolled `components/icons/Icons.tsx` (back arrows, camera,
+chevrons, etc. — general UI icons, not product photos) is still used on
+the pages above; swapping it for `@phosphor-icons/react` throughout is a
+separate pass. `/login`, `/signup`, `/verify`, `/forgot-password` don't
+exist yet. The product page doesn't have the condition-map-over-photo or
+5-photo desktop grid from the brief yet (it shows one real photo + a
+thumbnail strip of the same photo, since each car only has one verified
+image — see MISSING_IMAGES.md). Quotes list/detail has no side-by-side
+offer comparison yet. The admin approvals/quotations/payments/log
+sub-pages have real photos now but not yet the sortable-table/sticky-
+header treatment described in the brief.
 
 ## Verification run this session
 

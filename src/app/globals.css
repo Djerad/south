@@ -33,8 +33,7 @@
   --shadow-float: 0 12px 40px rgb(34 34 34 / 0.16);
   --shadow-float-sm: 0 4px 16px rgb(34 34 34 / 0.12);
 
-  /* Colour-swatch tokens: used by the car colour filter, and (temporarily,
-     until every page is migrated) by the old drawn Car illustration. */
+  /* Colour-swatch tokens, used by the car colour filter's swatch chips. */
   --color-car-white: #e7e7e5;
   --color-car-blue: #46607a;
   --color-car-black: #2b2b2e;

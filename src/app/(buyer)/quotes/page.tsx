@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { IconSearch } from "@/components/icons/Icons";
-import { ProductImage } from "@/components/product/ProductImage";
+import { ProductPhoto } from "@/components/media/ProductPhoto";
 import { StatusLabel } from "@/components/ui/StatusLabel";
 import { Button } from "@/components/ui/Button";
 import { useMyQuotes, useAllProducts } from "@/store/selectors";
@@ -81,7 +81,7 @@ export default function QuotesPage() {
                   <StatusLabel status={q.status} />
                 </div>
                 <div className="flex items-center gap-3 mb-3">
-                  <ProductImage product={product} className="w-14 h-14 bg-page p-1 shrink-0" />
+                  <div className="relative w-14 h-14 bg-page shrink-0 overflow-hidden"><ProductPhoto product={product} sizes="56px" /></div>
                   <div>
                     <p className="font-bold text-ink">{product.title}</p>
                     <p className="font-bold tabular-nums">USD {formatUSD(total)}</p>

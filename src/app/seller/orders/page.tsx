@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ProductImage } from "@/components/product/ProductImage";
+import { ProductPhoto } from "@/components/media/ProductPhoto";
 import { StatusLabel } from "@/components/ui/StatusLabel";
 import { useDemoStore } from "@/store/useDemoStore";
 import { useSellerQuotes, useSellerOrders, useAllProducts } from "@/store/selectors";
@@ -39,7 +39,7 @@ export default function SellerOrdersPage() {
                   <StatusLabel status="Requested" />
                 </div>
                 <div className="flex items-center gap-3 mb-3">
-                  <ProductImage product={product} className="w-14 h-14 bg-page p-1 shrink-0" />
+                  <div className="relative w-14 h-14 bg-page shrink-0 overflow-hidden"><ProductPhoto product={product} sizes="56px" /></div>
                   <div>
                     <p className="font-bold text-ink">{product.title}</p>
                     <p className="text-[13px] text-muted">You receive <span className="font-bold text-ink">USD {formatUSD(receive)}</span></p>
@@ -80,7 +80,7 @@ export default function SellerOrdersPage() {
                     <StatusLabel status={o.status} />
                   </div>
                   <div className="flex items-center gap-3 mb-2">
-                    <ProductImage product={product} className="w-14 h-14 bg-page p-1 shrink-0" />
+                    <div className="relative w-14 h-14 bg-page shrink-0 overflow-hidden"><ProductPhoto product={product} sizes="56px" /></div>
                     <div>
                       <p className="font-bold text-ink">{product.title}</p>
                       <p className="text-[13px] text-muted">You receive <span className="font-bold text-ink">USD {formatUSD(receive)}</span></p>
@@ -119,7 +119,7 @@ export default function SellerOrdersPage() {
                     <StatusLabel status={o.status} />
                   </div>
                   <div className="flex items-center gap-3">
-                    <ProductImage product={product} className="w-14 h-14 bg-page p-1 shrink-0" />
+                    <div className="relative w-14 h-14 bg-page shrink-0 overflow-hidden"><ProductPhoto product={product} sizes="56px" /></div>
                     <div>
                       <p className="font-bold text-ink">{o.quantity > 1 ? `${o.quantity} ${product.title.toLowerCase()}s` : product.title}</p>
                       <p className="text-[13px] text-muted">You received <span className="font-bold text-ink">USD {formatUSD(receive)}</span></p>

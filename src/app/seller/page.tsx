@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-import { ProductImage } from "@/components/product/ProductImage";
+import { ProductPhoto } from "@/components/media/ProductPhoto";
 import { StatusLabel } from "@/components/ui/StatusLabel";
 import { IconPlus } from "@/components/icons/Icons";
 import { useDemoStore } from "@/store/useDemoStore";
@@ -82,7 +82,7 @@ export default function SellerDashboardPage() {
           <div className="divide-y divide-line">
             {todos.map((t) => (
               <div key={t.key} className="flex items-center gap-3 px-4 py-3">
-                {t.product && <ProductImage product={t.product} className="w-12 h-12 bg-page p-1 shrink-0" />}
+                {t.product && <div className="relative w-12 h-12 bg-page shrink-0 overflow-hidden"><ProductPhoto product={t.product} sizes="48px" /></div>}
                 <div className="flex-1 min-w-0">
                   <p className="font-bold text-ink truncate">{t.title}</p>
                   <p className="text-muted text-[13px] truncate">{t.desc}</p>

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Field } from "@/components/ui/Field";
 import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
-import { ProductImage } from "@/components/product/ProductImage";
+import { ProductPhoto } from "@/components/media/ProductPhoto";
 import { StatusLabel } from "@/components/ui/StatusLabel";
 import { IconClose, IconCamera } from "@/components/icons/Icons";
 import { useDemoStore } from "@/store/useDemoStore";
@@ -52,7 +52,7 @@ export default function AddTrackingPage({ params }: { params: Promise<{ id: stri
 
       <div className="max-w-[640px] mx-auto px-4 lg:px-6 py-6">
         <div className="flex items-center gap-3 bg-page p-4 mb-6">
-          <ProductImage product={product} className="w-16 h-16 shrink-0" />
+          <div className="relative w-16 h-16 shrink-0 overflow-hidden"><ProductPhoto product={product} sizes="64px" /></div>
           <div>
             <p className="font-bold text-ink">{product.title}</p>
             <p className="text-muted text-[13px]">{order.id}, to {port.city}, {port.country}</p>

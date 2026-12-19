@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Car } from "@/components/car/Car";
-import { HeadlightIcon, CosmeticBottleIcon, BoxIcon } from "@/components/product/icons";
+import { Package } from "@phosphor-icons/react/dist/ssr";
 import { Field } from "@/components/ui/Field";
 import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
@@ -12,11 +12,11 @@ import { useDemoStore, type ProductArrayKey } from "@/store/useDemoStore";
 import { useHideBottomBar } from "@/store/useUiStore";
 import { sellerCommission, formatUSD } from "@/lib/pricing";
 
-const CATEGORIES: { id: ProductArrayKey; label: string; desc: string; art: React.ReactNode; photos: number }[] = [
-  { id: "cars", label: "Car", desc: "8 photos, condition report", art: <Car body="sedan" colour="orange" className="w-full h-full" />, photos: 8 },
-  { id: "parts", label: "Part", desc: "Part number, cars it fits", art: <HeadlightIcon className="w-full h-full" />, photos: 4 },
-  { id: "cosmetics", label: "Cosmetic", desc: "Expiry date, minimum order", art: <CosmeticBottleIcon className="w-full h-full" />, photos: 4 },
-  { id: "otherProducts", label: "Other", desc: "Description, quantity", art: <BoxIcon className="w-full h-full" />, photos: 3 },
+const CATEGORIES: { id: ProductArrayKey; label: string; desc: string; photo: string | null; photos: number }[] = [
+  { id: "cars", label: "Car", desc: "8 photos, condition report", photo: "/images/cars/hyundai-tucson-2021-grey-1.jpg", photos: 8 },
+  { id: "parts", label: "Part", desc: "Part number, cars it fits", photo: "/images/parts/headlight-1.jpg", photos: 4 },
+  { id: "cosmetics", label: "Cosmetic", desc: "Expiry date, minimum order", photo: "/images/cosmetics/cosrx-peptide-collagen-pad-1.webp", photos: 4 },
+  { id: "otherProducts", label: "Other", desc: "Description, quantity", photo: null, photos: 3 },
 ];
 
 const CAR_PHOTOS = ["Side", "Front corner", "Rear corner", "Wheel close-up", "Dashboard, mileage", "Engine", "Interior", "Known damage"];
@@ -121,7 +121,13 @@ export default function AddProductPage() {
                   onClick={() => setKind(c.id)}
                   className={`border p-4 text-left ${kind === c.id ? "border-ink" : "border-line"}`}
                 >
-                  <div className="h-16 mb-2">{c.art}</div>
+                  <div className="relative h-16 mb-2 bg-page overflow-hidden flex items-center justify-center">
+                    {c.photo ? (
+                      <Image src={c.photo} alt="" fill sizes="160px" className="object-cover" />
+                    ) : (
+                      <Package size={28} className="text-muted" />
+                    )}
+                  </div>
                   <p className="font-bold">{c.label}</p>
                   <p className="text-muted text-[13px]">{c.desc}</p>
                 </button>

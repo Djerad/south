@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { AdminMobileHeader } from "@/components/layout/AdminMobileHeader";
-import { ProductImage } from "@/components/product/ProductImage";
+import { ProductPhoto } from "@/components/media/ProductPhoto";
 import { useDemoStore } from "@/store/useDemoStore";
 import { getSeller } from "@/data/sellers";
 import { formatUSD } from "@/lib/pricing";
@@ -72,7 +72,7 @@ export default function AdminApprovalsPage() {
                     listing?.id === p.id ? "bg-tint border-l-2 border-l-orange" : ""
                   }`}
                 >
-                  <ProductImage product={p} className="w-14 h-14 bg-page p-1 shrink-0" />
+                  <div className="relative w-14 h-14 bg-page shrink-0 overflow-hidden"><ProductPhoto product={p} sizes="56px" /></div>
                   <div>
                     <p className="font-bold">{p.title}</p>
                     <p className="text-muted text-[13px]">{getSeller(p.sellerId).name}</p>
@@ -141,7 +141,7 @@ export default function AdminApprovalsPage() {
                             </>
                           ) : (
                             <>
-                              <ProductImage product={listing} className="w-10 h-10" />
+                              <div className="relative w-10 h-10 overflow-hidden"><ProductPhoto product={listing} sizes="40px" /></div>
                               <span className="text-[12px] text-center">{label}</span>
                             </>
                           )}

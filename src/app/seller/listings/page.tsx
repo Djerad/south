@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ProductImage } from "@/components/product/ProductImage";
+import { ProductPhoto } from "@/components/media/ProductPhoto";
 import { StatusLabel } from "@/components/ui/StatusLabel";
 import { Button } from "@/components/ui/Button";
 import { useDemoStore, type ProductArrayKey } from "@/store/useDemoStore";
@@ -51,7 +51,7 @@ export default function SellerListingsPage() {
         {visible.map((p) => (
           <div key={p.id} className="border border-line p-4">
             <div className="flex items-center gap-3 mb-2">
-              <ProductImage product={p} className="w-14 h-14 bg-page p-1 shrink-0" />
+              <div className="relative w-14 h-14 bg-page shrink-0 overflow-hidden"><ProductPhoto product={p} sizes="56px" /></div>
               <div className="flex-1 min-w-0">
                 <p className="font-bold text-ink truncate">{p.title}</p>
                 <p className="font-bold tabular-nums">USD {formatUSD(p.price)}</p>
@@ -91,7 +91,7 @@ export default function SellerListingsPage() {
               <tr key={p.id} className="border-b border-line last:border-0">
                 <td className="py-3 px-4">
                   <div className="flex items-center gap-3">
-                    <ProductImage product={p} className="w-10 h-10 bg-page p-1 shrink-0" />
+                    <div className="relative w-10 h-10 bg-page shrink-0 overflow-hidden"><ProductPhoto product={p} sizes="40px" /></div>
                     <span className="font-bold">{p.title}</span>
                   </div>
                 </td>

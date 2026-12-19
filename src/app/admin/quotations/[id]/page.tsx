@@ -4,7 +4,7 @@ import { use, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AdminMobileHeader } from "@/components/layout/AdminMobileHeader";
-import { ProductImage } from "@/components/product/ProductImage";
+import { ProductPhoto } from "@/components/media/ProductPhoto";
 import { StatusLabel } from "@/components/ui/StatusLabel";
 import { Select } from "@/components/ui/Select";
 import { useDemoStore } from "@/store/useDemoStore";
@@ -97,7 +97,7 @@ export default function AdminQuotationBuilderPage({ params }: { params: Promise<
             <StatusLabel status={quote.status} />
           </div>
           <div className="bg-page p-4 mb-4 flex items-center gap-4">
-            <ProductImage product={product} className="w-20 h-20 shrink-0" />
+            <div className="relative w-20 h-20 shrink-0 overflow-hidden"><ProductPhoto product={product} sizes="80px" /></div>
             <div>
               <p className="font-bold text-lg">{product.title}</p>
               <p className="text-muted text-[13px]">{productSubtitle(product)}{product.kind === "car" ? ` · ${product.itemCode}` : ""}</p>

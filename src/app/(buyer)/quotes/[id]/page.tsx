@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { StatusLabel } from "@/components/ui/StatusLabel";
 import { StepDots, StepBar } from "@/components/ui/StepProgress";
-import { ProductImage } from "@/components/product/ProductImage";
+import { ProductPhoto } from "@/components/media/ProductPhoto";
 import { IconUpload } from "@/components/icons/Icons";
 import { useDemoStore } from "@/store/useDemoStore";
 import { useProduct } from "@/store/selectors";
@@ -109,7 +109,7 @@ export default function QuoteDetailPage({ params }: { params: Promise<{ id: stri
             </div>
 
             <div className="border-t border-ink pt-4 mb-4 flex items-center gap-4">
-              <ProductImage product={product} className="w-16 h-16 bg-page p-1 shrink-0" />
+              <div className="relative w-16 h-16 bg-page shrink-0 overflow-hidden"><ProductPhoto product={product} sizes="64px" /></div>
               <div className="flex-1">
                 <p className="font-bold text-ink">{product.title}</p>
                 <p className="text-muted text-[13px]">

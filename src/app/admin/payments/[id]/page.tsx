@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AdminMobileHeader } from "@/components/layout/AdminMobileHeader";
 import { StepDots, StepBar } from "@/components/ui/StepProgress";
 import { StatusLabel } from "@/components/ui/StatusLabel";
-import { ProductImage } from "@/components/product/ProductImage";
+import { ProductPhoto } from "@/components/media/ProductPhoto";
 import { IconCheck } from "@/components/icons/Icons";
 import { useDemoStore } from "@/store/useDemoStore";
 import { useProduct } from "@/store/selectors";
@@ -70,7 +70,7 @@ export default function AdminPaymentConfirmPage({ params }: { params: Promise<{ 
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8 lg:items-start">
           <div className="border border-ink p-5">
             <div className="flex items-center gap-4 mb-5 pb-5 border-b border-line">
-              <ProductImage product={product} className="w-16 h-16 bg-page p-1 shrink-0" />
+              <div className="relative w-16 h-16 bg-page shrink-0 overflow-hidden"><ProductPhoto product={product} sizes="64px" /></div>
               <div className="flex-1 min-w-0">
                 <p className="font-bold text-lg truncate">
                   {order.quantity > 1 ? `${order.quantity} ${product.title.toLowerCase()}` : product.title}

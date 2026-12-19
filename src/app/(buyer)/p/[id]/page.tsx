@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { StatusLabel } from "@/components/ui/StatusLabel";
-import { ProductImage } from "@/components/product/ProductImage";
+import { ProductPhoto } from "@/components/media/ProductPhoto";
 import { DeliverToSheet } from "@/components/layout/DeliverToSheet";
 import {
   IconHeart,
@@ -83,8 +83,8 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
 
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-10">
           <div>
-            <div className="relative bg-page aspect-[4/3] flex items-center justify-center p-10 lg:p-16">
-              <ProductImage product={product} className="w-full h-full" />
+            <div className="relative bg-page aspect-[4/3] overflow-hidden">
+              <ProductPhoto product={product} sizes="(min-width: 1024px) 55vw, 100vw" priority />
               <span className="absolute bottom-3 right-3 bg-ink/80 text-white text-[12px] px-2 py-1">
                 {activePhoto + 1} / {product.photoCount}
               </span>
@@ -101,9 +101,9 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
                 <button
                   key={i}
                   onClick={() => setActivePhoto(i)}
-                  className={`w-20 h-16 shrink-0 bg-page border p-2 ${activePhoto === i ? "border-ink" : "border-line"}`}
+                  className={`relative w-20 h-16 shrink-0 bg-page border overflow-hidden ${activePhoto === i ? "border-ink" : "border-line"}`}
                 >
-                  <ProductImage product={product} className="w-full h-full" />
+                  <ProductPhoto product={product} sizes="80px" />
                 </button>
               ))}
             </div>

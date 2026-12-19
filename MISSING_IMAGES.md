@@ -4,6 +4,16 @@ Per the brief: "if a product has no correct photo, leave it out." This file
 tracks every gap between the wishlist and what verified real photos
 actually support.
 
+## One photo per product (not a bug)
+
+Every car/part/cosmetic listing has exactly one verified real photo. The
+product page's thumbnail strip and the admin photo-condition grid both
+repeat that same photo in every slot rather than inventing extra angles —
+that's intentional (never show a wrong or AI photo to fill a gap), not a
+rendering bug. The brief's 5-photo gallery / multi-angle condition map
+will need either more supplied photos or a real multi-angle shoot per
+listing to do properly.
+
 ## Category totals actually shipped
 
 - **Cars: 10** (wishlist: 48). All from the supplied `assets/` folder,

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Field } from "@/components/ui/Field";
 import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
-import { ProductImage } from "@/components/product/ProductImage";
+import { ProductPhoto } from "@/components/media/ProductPhoto";
 import { IconClose } from "@/components/icons/Icons";
 import { useProduct } from "@/store/selectors";
 import { useDemoStore } from "@/store/useDemoStore";
@@ -73,7 +73,7 @@ export default function RequestQuotationPage({ params }: { params: Promise<{ id:
       <div className="max-w-[1000px] mx-auto px-4 lg:px-6 py-6 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-10 items-start">
         <form onSubmit={submit} className="space-y-6 pb-28 lg:pb-0">
           <div className="flex items-center gap-3 bg-page p-3 lg:hidden">
-            <ProductImage product={product} className="w-16 h-16" />
+            <div className="relative w-16 h-16 overflow-hidden"><ProductPhoto product={product} sizes="64px" /></div>
             <div>
               <p className="font-bold text-ink">{product.title}</p>
               <p className="text-[13px] text-muted">
@@ -164,7 +164,7 @@ export default function RequestQuotationPage({ params }: { params: Promise<{ id:
 
         <aside className="hidden lg:block sticky top-6 border border-line p-5">
           <div className="flex items-center gap-3 mb-4">
-            <ProductImage product={product} className="w-16 h-16 bg-page p-1" />
+            <div className="relative w-16 h-16 bg-page overflow-hidden"><ProductPhoto product={product} sizes="64px" /></div>
             <div>
               <p className="font-bold text-ink">{product.title}</p>
               <p className="text-[13px] text-muted">
