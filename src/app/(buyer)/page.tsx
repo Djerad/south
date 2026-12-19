@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { Banner } from "@/components/home/Banner";
@@ -19,6 +20,7 @@ import { groupCarsByModel } from "@/lib/carModels";
 import { formatUSD } from "@/lib/pricing";
 import { ADS } from "@/data/ads";
 import type { Car } from "@/data/cars";
+import blurMap from "@/data/blur-placeholders.json";
 
 export default function HomePage() {
   const cars = useDemoStore((s) => s.cars);
@@ -132,8 +134,18 @@ export default function HomePage() {
         <PriceToPort />
       </section>
 
-      <section className="bg-ink text-white py-12 lg:py-16">
-        <div className="max-w-[1280px] mx-auto px-4 lg:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <section className="relative bg-ink text-white py-12 lg:py-16 overflow-hidden">
+        <Image
+          src="/images/banners/car-purchase-agreement-desk.png"
+          alt=""
+          fill
+          sizes="100vw"
+          placeholder={(blurMap as Record<string, string>)["/images/banners/car-purchase-agreement-desk.png"] ? "blur" : "empty"}
+          blurDataURL={(blurMap as Record<string, string>)["/images/banners/car-purchase-agreement-desk.png"]}
+          className="object-cover opacity-30"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/60" />
+        <div className="relative max-w-[1280px] mx-auto px-4 lg:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
             <h2 className="ds-heading text-[24px] lg:text-[32px] mb-2">Sell with SAFE TRADING</h2>
             <p className="text-white/70 max-w-lg">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -25,6 +26,9 @@ import { DeliverToSheet } from "@/components/layout/DeliverToSheet";
 import { useDemoStore } from "@/store/useDemoStore";
 import { useAllProducts } from "@/store/selectors";
 import { getPort } from "@/data/ports";
+import blurMap from "@/data/blur-placeholders.json";
+
+const SIGNED_OUT_PHOTO = "/images/banners/modern-office-focus-skyline.png";
 
 export default function AccountPage() {
   const account = useDemoStore((s) => s.buyerAccount);
@@ -46,6 +50,18 @@ export default function AccountPage() {
       <div>
         <div className="flex items-center justify-between h-14 px-4 border-b border-line lg:hidden">
           <h1 className="ds-heading text-[20px]">Account</h1>
+        </div>
+        <div className="relative h-40 lg:h-56 overflow-hidden">
+          <Image
+            src={SIGNED_OUT_PHOTO}
+            alt=""
+            fill
+            sizes="100vw"
+            placeholder={(blurMap as Record<string, string>)[SIGNED_OUT_PHOTO] ? "blur" : "empty"}
+            blurDataURL={(blurMap as Record<string, string>)[SIGNED_OUT_PHOTO]}
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-ink/55" />
         </div>
         <div className="max-w-[400px] mx-auto px-4 py-16 text-center">
           <UserCircle size={56} className="text-muted mx-auto mb-4" />

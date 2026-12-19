@@ -42,11 +42,27 @@ const SLIDES: Slide[] = [
   },
   {
     id: "sell",
-    photo: "/images/cars/hyundai-grandeur-2019-black-1.jpg",
+    photo: "/images/banners/suv-boarding-cargo-ship.png",
     kicker: "Sellers",
     lines: ["Reach buyers overseas,", "we handle the rest."],
     sub: "List your cars, parts or cosmetics. SAFE TRADING builds the quotation and tracks the order.",
     cta: { label: "Apply to sell", href: "/seller/apply" },
+  },
+  {
+    id: "trust",
+    photo: "/images/banners/sunset-car-yard-inspection.png",
+    kicker: "Trust",
+    lines: ["Every car checked twice,", "before it ships."],
+    sub: "Our team inspects and photographs every car at the yard before it's loaded.",
+    cta: { label: "See how it works", href: "/how-it-works" },
+  },
+  {
+    id: "delivery",
+    photo: "/images/banners/dubai-car-handover-port.png",
+    kicker: "Delivery",
+    lines: ["From Incheon to your port,", "tracked all the way."],
+    sub: "Follow your shipment live and meet it when it arrives.",
+    cta: { label: "Track an order", href: "/orders" },
   },
 ];
 

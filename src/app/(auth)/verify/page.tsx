@@ -26,7 +26,7 @@ function VerifyForm() {
 
 export default function VerifyPage() {
   return (
-    <AuthSplit photo="/images/cars/hyundai-grandeur-2019-black-1.jpg" slogan="One more step and you're in.">
+    <AuthSplit photo="/images/banners/sunset-car-carrier-at-sea.png" slogan="One more step and you're in.">
       <Suspense fallback={null}>
         <VerifyForm />
       </Suspense>

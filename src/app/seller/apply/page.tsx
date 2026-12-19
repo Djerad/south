@@ -5,8 +5,12 @@ import { useRouter } from "next/navigation";
 import { Field } from "@/components/ui/Field";
 import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
+import Image from "next/image";
 import { IconClose, IconCheck } from "@/components/icons/Icons";
 import { useHideBottomBar } from "@/store/useUiStore";
+import blurMap from "@/data/blur-placeholders.json";
+
+const HERO_PHOTO = "/images/banners/suv-wheel-inspection-garage.png";
 
 const STEPS = ["Company", "Contact", "Selling", "Review"];
 
@@ -70,6 +74,23 @@ export default function ApplyToSellPage() {
         <button onClick={() => router.push("/")} aria-label="Close">
           <IconClose className="w-5 h-5" />
         </button>
+      </div>
+
+      <div className="relative h-36 lg:h-48 overflow-hidden">
+        <Image
+          src={HERO_PHOTO}
+          alt=""
+          fill
+          sizes="100vw"
+          priority
+          placeholder={(blurMap as Record<string, string>)[HERO_PHOTO] ? "blur" : "empty"}
+          blurDataURL={(blurMap as Record<string, string>)[HERO_PHOTO]}
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 px-4 lg:px-6 pb-4 max-w-[1000px] mx-auto">
+          <p className="ds-heading text-white text-[20px] lg:text-[26px]">SAFE TRADING checks every company by hand.</p>
+        </div>
       </div>
 
       <div className="max-w-[1000px] mx-auto px-4 lg:px-6 py-6 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10 items-start">

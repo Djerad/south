@@ -128,7 +128,7 @@ function SignupForm() {
                   onClick={() => setAccountType("buyer")}
                   className={`relative aspect-[4/3] overflow-hidden border-2 ${accountType === "buyer" ? "border-ink" : "border-line"}`}
                 >
-                  <Image src="/images/cars/hyundai-tucson-2023-white-1.jpg" alt="" fill sizes="200px" className="object-cover" />
+                  <Image src="/images/banners/sunset-suv-wet-car-lot.png" alt="" fill sizes="200px" className="object-cover" />
                   <div className="absolute inset-0 bg-ink/40 flex items-end p-3">
                     <span className="text-white font-bold">Buy from Korea</span>
                   </div>
@@ -264,7 +264,7 @@ function Row({
 
 export default function SignupPage() {
   return (
-    <AuthSplit photo="/images/cars/kia-sportage-2023-white-1.jpg" slogan="Join the marketplace built for Korea's export trade.">
+    <AuthSplit photo="/images/banners/sunrise-car-carrier-harbor.png" slogan="Join the marketplace built for Korea's export trade.">
       <Suspense fallback={null}>
         <SignupForm />
       </Suspense>

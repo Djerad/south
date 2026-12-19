@@ -299,6 +299,52 @@ links to it, but it's reachable by URL and reads as an obvious dev tool if
 the client stumbles onto it. Worth removing or gating before delivery
 unless you want to keep it around for yourself.
 
+## Phase 9 — second batch of real banner photos (done)
+
+13 more photos landed in the project's `banners/` folder; 11 are real
+photographs and now used, matched to where they fit rather than dropped
+in at random:
+
+- [x] Home hero banner: swapped the "Sellers" slide's static studio photo
+      for an action shot of an SUV boarding a RoRo ship, and added two new
+      slides — "Trust" (an inspector photographing a car at the yard at
+      sunset, ultra-wide, almost exactly the banner's own ratio) and
+      "Delivery" (a buyer collecting the keys at a Dubai port, with real
+      SAFE TRADING branding visible in the photo itself). 6 slides total.
+- [x] `/signup` and `/verify` now use real banner photos instead of the
+      last two car-studio shots in the auth flow (a tall ship-at-harbor
+      portrait and a sunset ship-at-sea shot) — all four auth pages now
+      use dedicated photography.
+- [x] Signup's "Buy from Korea" tile also swapped for a real action photo
+      (an inspector photographing a car), matching the "Sell from Korea"
+      tile's already-real photo from the previous batch.
+- [x] Home "Sell with SAFE TRADING" band: added a subtle (30% opacity,
+      dark-gradient) background photo of someone signing a quotation
+      instead of flat black — the first photo used behind text rather
+      than full-strength, to keep it from competing with the CTA.
+- [x] Gave two previously photo-less static pages a hero, following the
+      pattern from `/how-it-works`: `/sellers-and-buyers` (an agent and
+      buyer reviewing paperwork at the port) and `/seller/apply` (a
+      mechanic inspecting a wheel, paired with the page's own "SAFE
+      TRADING checks every company by hand" line).
+- [x] The buyer account page's signed-out state (previously a plain
+      icon) now has a hero photo too.
+- [x] `gen-blur.mjs` re-run; new entries added to `blur-placeholders.json`
+      for all 11 photos used.
+- [x] Not used: two of the thirteen files (`Safe Trading_ Global Car
+      Export Workflow.png`, `Safe Trading_ Your Car, Anywhere.png`) are
+      full marketing infographics with baked-in text and a different
+      logo/typography treatment than the app's real design system —
+      inserting them into the UI would look inconsistent next to
+      everything built from the actual tokens and real cropped logo.
+      They're marketing collateral, not app assets. One more
+      (`Cosmetics Packing in a Modern Warehouse(1).png`, a second angle
+      of the same scene) is copied into `public/images/banners/` but not
+      yet placed anywhere — no natural, non-forced spot for it turned up
+      in this pass.
+- [x] Verified live: `tsc`/`lint`/`build` clean, 0 console errors and 0
+      horizontal overflow at 360/390/1440px across every touched route.
+
 ## Still not redesigned (layout/icons, not photos)
 
 The old hand-rolled `components/icons/Icons.tsx` (back arrows, camera,
