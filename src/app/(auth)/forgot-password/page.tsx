@@ -23,7 +23,7 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <AuthSplit photo="/images/cars/hyundai-porter2-2018-white-1.jpg" slogan="We'll get you back in, in no time.">
+    <AuthSplit photo="/images/banners/warehouse-worker-inspecting-headlight.png" slogan="We'll get you back in, in no time.">
       {sent ? (
         <div className="text-center">
           <span className="w-16 h-16 bg-tint text-action flex items-center justify-center mx-auto mb-5">

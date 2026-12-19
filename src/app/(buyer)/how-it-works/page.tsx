@@ -1,9 +1,27 @@
+import Image from "next/image";
 import Link from "next/link";
 import { IconShieldCheck, IconDocument, IconShip } from "@/components/icons/Icons";
+import blurMap from "@/data/blur-placeholders.json";
+
+const HERO_PHOTO = "/images/banners/rainy-harbor-vehicle-export-terminal.png";
 
 export default function HowItWorksPage() {
   return (
-    <div className="max-w-[760px] mx-auto px-4 lg:px-6 py-8 lg:py-12">
+    <div>
+      <div className="relative h-[200px] lg:h-[280px] overflow-hidden">
+        <Image
+          src={HERO_PHOTO}
+          alt=""
+          fill
+          sizes="100vw"
+          priority
+          placeholder={(blurMap as Record<string, string>)[HERO_PHOTO] ? "blur" : "empty"}
+          blurDataURL={(blurMap as Record<string, string>)[HERO_PHOTO]}
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-ink/50" />
+      </div>
+      <div className="max-w-[760px] mx-auto px-4 lg:px-6 py-8 lg:py-12">
       <h1 className="text-[22px] lg:text-[28px] font-extrabold text-ink mb-6">How it works</h1>
 
       <ol className="space-y-6 mb-10">
@@ -40,6 +58,7 @@ export default function HowItWorksPage() {
       <p className="text-muted">
         Questions? <Link href="/contact" className="text-action font-bold">Contact us</Link>.
       </p>
+      </div>
     </div>
   );
 }

@@ -229,6 +229,30 @@ A batch of concrete fixes and additions requested after using the app:
       a dead end worth remembering); 360/390/1440px sweep across every
       touched route shows zero overflow and zero console errors.
 
+## Phase 7 — real lifestyle banner photos (done)
+
+Five real photos supplied in the project's root `banners/` folder (a
+rainy export-terminal RoRo loading shot, a portrait crop of the same
+scene, a cosmetics-packing warehouse shot, and two parts-warehouse
+shots) copied into `public/images/banners/` and used by aspect ratio,
+not just dropped in:
+
+- The ultra-wide export-terminal photo (2137×736, almost exactly the
+  banner's own letterbox ratio) replaced the cars hero slide — far less
+  crop than the old close-up car photo needed.
+- The two landscape warehouse photos replaced the parts and cosmetics
+  hero slides (real packing/inspection, not a product collage).
+- The two portrait crops (1122×1402) went to `/login` and
+  `/forgot-password` — close enough to `AuthSplit`'s own column ratio
+  that they need almost no letterboxing from the blur-backdrop fix.
+- The cosmetics-packing photo also replaced the signup "Sell from Korea"
+  tile's old flat product collage.
+- `/how-it-works` had no photo at all before; added a hero banner using
+  the export-terminal shot.
+- `scripts/gen-blur.mjs` only generated blur placeholders for
+  `cars`/`parts`/`cosmetics` — added `banners` so these (and the
+  existing banner photos) get one too.
+
 ## Still not redesigned (layout/icons, not photos)
 
 The old hand-rolled `components/icons/Icons.tsx` (back arrows, camera,

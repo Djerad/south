@@ -146,7 +146,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <AuthSplit photo="/images/cars/hyundai-tucson-2023-white-1.jpg" slogan="Cars, parts and cosmetics, direct from Korea.">
+    <AuthSplit photo="/images/banners/rainy-port-terminal-car-carrier-ship.png" slogan="Cars, parts and cosmetics, direct from Korea.">
       <Suspense fallback={null}>
         <LoginForm />
       </Suspense>

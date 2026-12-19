@@ -137,7 +137,7 @@ function SignupForm() {
                   onClick={() => setAccountType("seller")}
                   className={`relative aspect-[4/3] overflow-hidden border-2 ${accountType === "seller" ? "border-ink" : "border-line"}`}
                 >
-                  <Image src="/images/banners/genuine-parts-mobis-collage.jpg" alt="" fill sizes="200px" className="object-cover" />
+                  <Image src="/images/banners/cosmetics-packing-modern-warehouse.png" alt="" fill sizes="200px" className="object-cover" />
                   <div className="absolute inset-0 bg-ink/40 flex items-end p-3">
                     <span className="text-white font-bold">Sell from Korea</span>
                   </div>

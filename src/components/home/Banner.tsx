@@ -18,7 +18,7 @@ interface Slide {
 const SLIDES: Slide[] = [
   {
     id: "cars",
-    photo: "/images/cars/hyundai-tucson-2023-white-1.jpg",
+    photo: "/images/banners/rainy-harbor-vehicle-export-terminal.png",
     kicker: "Cars",
     lines: ["Used cars from Korea,", "inspected before export."],
     sub: "Hyundai, Kia, Genesis and more. See the full landed price before you pay.",
@@ -26,7 +26,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: "parts",
-    photo: "/images/banners/bosch-parts-collage.jpg",
+    photo: "/images/banners/warehouse-worker-inspecting-car-parts.png",
     kicker: "Parts",
     lines: ["Genuine and aftermarket", "parts, boxed and shipped."],
     sub: "OEM and trusted brands, packed per order, ready for pickup at Incheon.",
@@ -34,7 +34,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: "cosmetics",
-    photo: "/images/banners/beauty-of-joseon-collection-2.jpg",
+    photo: "/images/banners/cosmetics-packing-modern-warehouse.png",
     kicker: "Cosmetics",
     lines: ["K-beauty, at", "wholesale prices."],
     sub: "COSRX, ACM and more, in minimum order quantities built for resellers.",

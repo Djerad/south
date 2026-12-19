@@ -2,7 +2,7 @@ import sharp from "sharp";
 import { readdirSync, writeFileSync } from "fs";
 import path from "path";
 
-const dirs = ["cars", "parts", "cosmetics"];
+const dirs = ["cars", "parts", "cosmetics", "banners"];
 const root = path.join(process.cwd(), "public", "images");
 const out = {};
 
