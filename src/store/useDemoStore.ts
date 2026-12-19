@@ -39,6 +39,7 @@ function seed() {
     portId: DEFAULT_PORT_ID,
     shippingMethod: "roro" as ShippingMethod,
     geoGuessed: false,
+    signedIn: true,
     nextQuoteSeq: 1043,
     nextOrderSeq: 2034,
     nextItemSeq: 1007,
@@ -51,6 +52,7 @@ export interface DemoState extends Seed {
   setRole: (role: Role) => void;
   setPort: (portId: string) => void;
   guessPortOnce: (portId: string) => void;
+  setSignedIn: (signedIn: boolean) => void;
   setShippingMethod: (method: ShippingMethod) => void;
   toggleSaved: (productId: string) => void;
   resetDemo: () => void;
@@ -129,6 +131,7 @@ export const useDemoStore = create<DemoState>()(
 
       setRole: (role) => set({ role }),
       setPort: (portId) => set({ portId }),
+      setSignedIn: (signedIn) => set({ signedIn }),
       guessPortOnce: (portId) =>
         set((s) => (s.geoGuessed ? {} : { portId, geoGuessed: true })),
       setShippingMethod: (shippingMethod) => set({ shippingMethod }),

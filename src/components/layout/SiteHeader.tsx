@@ -1,15 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import {
   CaretDown,
   FileText,
   User,
   ShieldCheck,
+  SignOut,
+  IdentificationCard,
 } from "@phosphor-icons/react/dist/ssr";
 import { GlassSearchBar } from "@/components/search/GlassSearchBar";
 import { DeliverToSheet } from "./DeliverToSheet";
@@ -21,13 +23,29 @@ import { formatUSD } from "@/lib/pricing";
 
 export function SiteHeader() {
   const [deliverOpen, setDeliverOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
   const pathname = usePathname();
+  const router = useRouter();
+  const accountRef = useRef<HTMLDivElement>(null);
   const portId = useDemoStore((s) => s.portId);
+  const signedIn = useDemoStore((s) => s.signedIn);
+  const setSignedIn = useDemoStore((s) => s.setSignedIn);
+  const buyerAccount = useDemoStore((s) => s.buyerAccount);
   const quotes = useMyQuotes();
   const products = useAllProducts();
   const openQuotes = quotes.filter((q) => q.status === "Requested" || q.status === "Quotation sent").length;
   const port = PORTS.find((p) => p.id === portId) ?? PORTS[0];
+  const firstName = buyerAccount.name.split(" ")[0];
+
+  useEffect(() => {
+    if (!accountMenuOpen) return;
+    const onClick = (e: MouseEvent) => {
+      if (accountRef.current && !accountRef.current.contains(e.target as Node)) setAccountMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, [accountMenuOpen]);
 
   const suggestions =
     query.length === 0
@@ -95,10 +113,57 @@ export function SiteHeader() {
               </span>
               Quotes
             </Link>
-            <Link href="/account" className="flex flex-col items-center text-[13px]">
-              <User size={24} />
-              Account
-            </Link>
+            {signedIn ? (
+              <div ref={accountRef} className="relative">
+                <button
+                  onClick={() => setAccountMenuOpen((v) => !v)}
+                  className="flex flex-col items-center text-[13px]"
+                >
+                  <User size={24} />
+                  {firstName}
+                </button>
+                {accountMenuOpen && (
+                  <div className="absolute right-0 top-full mt-2 w-56 bg-white border border-line shadow-float z-50">
+                    <div className="px-4 py-3 border-b border-line">
+                      <p className="font-bold text-ink truncate">{buyerAccount.name}</p>
+                      <p className="text-muted text-[13px] truncate">{buyerAccount.email}</p>
+                    </div>
+                    <Link
+                      href="/account"
+                      onClick={() => setAccountMenuOpen(false)}
+                      className="flex items-center gap-2.5 px-4 py-3 text-[14px] font-bold text-ink hover:bg-page"
+                    >
+                      <IdentificationCard size={18} /> Account
+                    </Link>
+                    <Link
+                      href="/orders"
+                      onClick={() => setAccountMenuOpen(false)}
+                      className="flex items-center gap-2.5 px-4 py-3 text-[14px] font-bold text-ink hover:bg-page"
+                    >
+                      <FileText size={18} /> Orders
+                    </Link>
+                    <button
+                      onClick={() => {
+                        setAccountMenuOpen(false);
+                        setSignedIn(false);
+                        router.push(`/login?from=${encodeURIComponent(pathname)}`);
+                      }}
+                      className="w-full flex items-center gap-2.5 px-4 py-3 text-[14px] font-bold text-ink hover:bg-page text-left border-t border-line"
+                    >
+                      <SignOut size={18} /> Log out
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link
+                href={`/login?from=${encodeURIComponent(pathname)}`}
+                className="flex flex-col items-center text-[13px]"
+              >
+                <User size={24} />
+                Log in
+              </Link>
+            )}
           </div>
         </div>
 

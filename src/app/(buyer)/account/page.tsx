@@ -15,6 +15,7 @@ import {
   Package,
   SignOut,
   BookmarkSimple,
+  UserCircle,
 } from "@phosphor-icons/react/dist/ssr";
 import { Sheet } from "@/components/ui/Sheet";
 import { Field } from "@/components/ui/Field";
@@ -30,6 +31,8 @@ export default function AccountPage() {
   const updateBuyerAccount = useDemoStore((s) => s.updateBuyerAccount);
   const portId = useDemoStore((s) => s.portId);
   const savedIds = useDemoStore((s) => s.savedProductIds);
+  const signedIn = useDemoStore((s) => s.signedIn);
+  const setSignedIn = useDemoStore((s) => s.setSignedIn);
   const products = useAllProducts();
   const [editOpen, setEditOpen] = useState(false);
   const [deliverOpen, setDeliverOpen] = useState(false);
@@ -37,6 +40,22 @@ export default function AccountPage() {
   const initials = account.name.split(" ").map((p) => p[0]).join("").slice(0, 2);
   const port = getPort(portId);
   const savedProducts = savedIds.map((id) => products.find((p) => p.id === id)).filter((p) => !!p);
+
+  if (!signedIn) {
+    return (
+      <div>
+        <div className="flex items-center justify-between h-14 px-4 border-b border-line lg:hidden">
+          <h1 className="ds-heading text-[20px]">Account</h1>
+        </div>
+        <div className="max-w-[400px] mx-auto px-4 py-16 text-center">
+          <UserCircle size={56} className="text-muted mx-auto mb-4" />
+          <h2 className="ds-heading text-[22px] mb-2">You&apos;re signed out</h2>
+          <p className="text-muted mb-6">Log in to see your account, quotes and orders.</p>
+          <Button href={`/login?from=${encodeURIComponent("/account")}`} fullWidth>Log in</Button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -104,7 +123,13 @@ export default function AccountPage() {
           <Row icon={Info} label="How it works" href="/how-it-works" />
           <Row icon={FileText} label="Questions and contact" href="/contact" />
           <Row icon={Package} label="Sell on SAFE TRADING" href="/seller/apply" />
-          <button onClick={() => router.push("/")} className="w-full flex items-center gap-3 px-4 py-4 text-left">
+          <button
+            onClick={() => {
+              setSignedIn(false);
+              router.push(`/login?from=${encodeURIComponent("/account")}`);
+            }}
+            className="w-full flex items-center gap-3 px-4 py-4 text-left"
+          >
             <SignOut size={20} className="shrink-0" />
             <span className="flex-1 font-bold text-ink">Sign out</span>
           </button>

@@ -80,13 +80,39 @@ remaining imports after this pass, so they're **deleted** — not just
 unused. The brief's "delete the drawn cars, products" is done for every
 product photo in the app.
 
+## Phase 4 — fake auth: login, signup, verify, forgot-password (done)
+
+- [x] `/login`: `AuthSplit` real-photo panel + form, email/password
+      validation, show/hide password, remember-me, forgot-password link,
+      fake "Continue with Google", 3 one-tap demo buttons (buyer/seller/
+      admin) that set role + `signedIn` and redirect back to `?from=` or
+      the role's home
+- [x] `/signup`: 3-step wizard (account type photo-tiles → details with
+      country/phone flag + password-strength bar → `VerifyCodeForm`),
+      same redirect-back behaviour
+- [x] `/verify`, `/forgot-password`: standalone pages reusing the same
+      components, reachable directly or via the links on login/signup
+- [x] `signedIn` boolean added to `useDemoStore` (`setSignedIn` action);
+      Account page shows a real signed-out state (icon + "Log in" button)
+      instead of the form when signed out, and its "Sign out" button now
+      actually flips `signedIn` to false and routes to `/login?from=...`
+- [x] Desktop `SiteHeader`: account slot is a dropdown when signed in
+      (name/email, Account, Orders, Log out — closes on outside click)
+      and a plain "Log in" link (`?from=<current path>`) when signed out;
+      mobile reaches the same signed-in/out states through the existing
+      bottom-bar Account tab, no separate header treatment needed
+- [x] Verified live: sign out from the header dropdown → lands on
+      `/login?from=/`, demo-buyer one-tap sign-in → header shows the name
+      again, zero console errors; sign out from the mobile Account page →
+      `/login?from=/account`; 360–1440px sweep on all four auth routes
+      shows zero overflow
+
 ## Still not redesigned (layout/icons, not photos)
 
 The old hand-rolled `components/icons/Icons.tsx` (back arrows, camera,
 chevrons, etc. — general UI icons, not product photos) is still used on
 the pages above; swapping it for `@phosphor-icons/react` throughout is a
-separate pass. `/login`, `/signup`, `/verify`, `/forgot-password` don't
-exist yet. The product page doesn't have the condition-map-over-photo or
+separate pass. The product page doesn't have the condition-map-over-photo or
 5-photo desktop grid from the brief yet (it shows one real photo + a
 thumbnail strip of the same photo, since each car only has one verified
 image — see MISSING_IMAGES.md). Quotes list/detail has no side-by-side
