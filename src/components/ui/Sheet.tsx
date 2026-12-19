@@ -81,8 +81,8 @@ export function Sheet({ open, onClose, title, children, desktopVariant = "panel"
             transition={{ duration: 0.2, ease: "easeOut" }}
             className={
               desktopVariant === "panel"
-                ? "absolute inset-x-0 bottom-0 bg-white flex flex-col max-h-[90dvh] lg:inset-x-auto lg:bottom-auto lg:top-16 lg:right-6 lg:w-[360px] lg:max-h-[80dvh] lg:border lg:border-line"
-                : "absolute inset-x-0 bottom-0 bg-white flex flex-col max-h-[90dvh] lg:inset-0 lg:m-auto lg:w-[480px] lg:h-fit lg:max-h-[85dvh] lg:border lg:border-line"
+                ? "absolute inset-x-0 bottom-0 bg-white flex flex-col max-h-[90dvh] lg:inset-x-auto lg:bottom-auto lg:top-16 lg:right-6 lg:w-[360px] lg:max-h-[80dvh] lg:border-0 lg:shadow-float"
+                : "absolute inset-x-0 bottom-0 bg-white flex flex-col max-h-[90dvh] lg:inset-0 lg:m-auto lg:w-[480px] lg:h-fit lg:max-h-[85dvh] lg:border-0 lg:shadow-float"
             }
           >
             <div className="flex items-center justify-between px-4 lg:px-6 h-14 border-b border-line shrink-0">

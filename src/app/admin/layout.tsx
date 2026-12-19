@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { AdminSidebar } from "@/components/layout/AdminSidebar";
 import { AdminMobileMenu } from "@/components/layout/AdminMobileMenu";
+import { QuickSearch } from "@/components/admin/QuickSearch";
 import { useDemoStore } from "@/store/useDemoStore";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -16,6 +17,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <AdminSidebar />
       <main className="flex-1 min-w-0">{children}</main>
       <AdminMobileMenu />
+      <QuickSearch />
     </div>
   );
 }

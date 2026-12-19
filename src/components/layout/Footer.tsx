@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const SHOP = [
@@ -26,9 +27,14 @@ export function Footer() {
     <footer className="hidden lg:block bg-ink text-white">
       <div className="max-w-[1280px] mx-auto px-6 py-10 grid grid-cols-4 gap-8">
         <div>
-          <div className="flex items-center gap-2 mb-2">
-            <span className="w-5 h-5 bg-orange" aria-hidden />
-            <span className="font-extrabold text-lg">SAFE TRADING</span>
+          <div className="bg-white inline-block p-2 mb-3">
+            <Image
+              src="/images/logo/safe-trading-logo-trimmed.png"
+              alt="SAFE TRADING"
+              width={1655}
+              height={468}
+              className="h-8 w-auto"
+            />
           </div>
           <p className="text-white/70">Your Trusted Partner in Korea</p>
           <p className="text-white/50 mt-1">Incheon, South Korea</p>

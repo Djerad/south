@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "flag-icons/css/flag-icons.min.css";
 
 @theme {
   --color-orange: #ff6600;
@@ -27,7 +28,13 @@
   --color-status-red-text: #b3261e;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 
+  --shadow-float: 0 12px 40px rgb(34 34 34 / 0.16);
+  --shadow-float-sm: 0 4px 16px rgb(34 34 34 / 0.12);
+
+  /* Colour-swatch tokens: used by the car colour filter, and (temporarily,
+     until every page is migrated) by the old drawn Car illustration. */
   --color-car-white: #e7e7e5;
   --color-car-blue: #46607a;
   --color-car-black: #2b2b2e;
@@ -48,11 +55,18 @@ body {
   background: var(--color-page);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
-* {
+/* Square corners everywhere, brand-wide. Shadows are NOT globally
+   disabled here: they are allowed only on the glass search bar and on
+   panels that float over the page (sheets, dropdowns, popovers) -- every
+   other component must stay flat by discipline, not by a CSS !important
+   sledgehammer, since those surfaces now legitimately need elevation. */
+*,
+*::before,
+*::after {
   border-radius: 0 !important;
-  box-shadow: none !important;
 }
 
 button,
@@ -62,9 +76,58 @@ textarea {
   font-family: inherit;
 }
 
+/* Archivo, weight 700, width ~120 (the brief's "115 to 125"), for every
+   heading. font-stretch maps straight onto the font's registered wdth
+   axis in Chrome/Firefox/Safari for variable fonts that expose one. */
+.ds-heading {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-stretch: 120%;
+  letter-spacing: -0.01em;
+}
+
 :focus-visible {
   outline: 2px solid #000000;
   outline-offset: 2px;
+}
+
+.fi {
+  border-radius: 0 !important;
+}
+
+/* Phosphor duotone icons render exactly two <path> children (light layer
+   first, at opacity .2, then the solid primary layer) sharing one
+   inherited `fill`. This splits them: black primary lines, orange light
+   layer -- put `icon-duo` on any Duotone-weight Phosphor icon. */
+.icon-duo path:first-child {
+  fill: var(--color-orange) !important;
+  opacity: 0.22 !important;
+}
+.icon-duo path:last-child {
+  fill: var(--color-ink) !important;
+}
+
+/* Glass search bar + floating panels: the only places blur/shadow are
+   allowed. White at 72%, blur 20px, saturate 180%, 1px white border. */
+.glass-bar {
+  background: rgb(255 255 255 / 0.72);
+  backdrop-filter: blur(20px) saturate(1.8);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  border: 1px solid rgb(255 255 255 / 1);
+  box-shadow: var(--shadow-float);
+}
+.glass-panel {
+  background: rgb(255 255 255 / 0.85);
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  border: 1px solid rgb(255 255 255 / 1);
+  box-shadow: var(--shadow-float);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-bar,
+  .glass-panel {
+    background: #ffffff;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -76,4 +139,35 @@ textarea {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+/* Endless row marquee: duplicated track scrolls left forever, CSS only. */
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.marquee-track {
+  animation: marquee-left linear infinite;
+}
+.marquee-track[data-dir="right"] {
+  animation-name: marquee-right;
+}
+.marquee-row:hover .marquee-track,
+.marquee-row:focus-within .marquee-track {
+  animation-play-state: paused;
 }

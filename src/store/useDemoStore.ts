@@ -38,6 +38,7 @@ function seed() {
     role: "buyer" as Role,
     portId: DEFAULT_PORT_ID,
     shippingMethod: "roro" as ShippingMethod,
+    geoGuessed: false,
     nextQuoteSeq: 1043,
     nextOrderSeq: 2034,
     nextItemSeq: 1007,
@@ -49,6 +50,7 @@ type Seed = ReturnType<typeof seed>;
 export interface DemoState extends Seed {
   setRole: (role: Role) => void;
   setPort: (portId: string) => void;
+  guessPortOnce: (portId: string) => void;
   setShippingMethod: (method: ShippingMethod) => void;
   toggleSaved: (productId: string) => void;
   resetDemo: () => void;
@@ -127,6 +129,8 @@ export const useDemoStore = create<DemoState>()(
 
       setRole: (role) => set({ role }),
       setPort: (portId) => set({ portId }),
+      guessPortOnce: (portId) =>
+        set((s) => (s.geoGuessed ? {} : { portId, geoGuessed: true })),
       setShippingMethod: (shippingMethod) => set({ shippingMethod }),
       toggleSaved: (productId) =>
         set((s) => ({
@@ -554,7 +558,7 @@ export const useDemoStore = create<DemoState>()(
           ],
         })),
     }),
-    { name: "safe-trading-demo" }
+    { name: "safe-trading-demo-v2" }
   )
 );
 

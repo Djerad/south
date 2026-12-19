@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { BuyerHeaderDesktop } from "@/components/layout/BuyerHeaderDesktop";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import { BuyerBottomBar } from "@/components/layout/BuyerBottomBar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileFooter } from "@/components/layout/MobileFooter";
@@ -15,7 +15,7 @@ export default function BuyerLayout({ children }: { children: React.ReactNode })
 
   return (
     <>
-      <BuyerHeaderDesktop />
+      <SiteHeader />
       <main className="flex-1 flex flex-col pb-16 lg:pb-0">{children}</main>
       <Footer />
       <MobileFooter />
