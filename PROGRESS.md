@@ -180,6 +180,55 @@ A batch of concrete fixes and additions requested after using the app:
       across every touched route shows zero overflow and zero console
       errors.
 
+## Phase 6 — auth polish, product gallery, more icons (done)
+
+- [x] Login/signup real photos were being cover-cropped from a wide
+      landscape shot into a tall portrait split-screen column, "zooming"
+      into the centre of the car. `AuthSplit` now shows the whole photo
+      (`object-contain`) over a heavily blurred, darkened copy of the same
+      photo as a full-bleed backdrop — no cropping, no letterbox seam.
+- [x] Signup's 3 steps now animate (slide + fade, direction-aware) instead
+      of swapping instantly; the step progress bar also animates its width.
+- [x] Login ↔ signup (and verify/forgot-password) now swipe as a whole
+      panel — moved those four routes into a `(auth)` route group and
+      added `(auth)/layout.tsx`, an `AnimatePresence` keyed on the
+      pathname that persists across the group so the image+form panel
+      slides out one way and the new one slides in from the other,
+      direction tracked by each route's position in the flow.
+- [x] Real logo added to the admin sidebar, the admin mobile slide-in
+      menu, and the seller sidebar — all three previously drew a plain
+      orange square instead of `safe-trading-icon-512.png`
+      (`SidebarLogo.tsx`).
+- [x] Home search bar is now a rounded pill (`rounded-full`, the search
+      button clipped to match) instead of the flat square used elsewhere
+      — a deliberate exception for this one element, not a global change.
+- [x] Clicking a product card now gets a real transition: a `template.tsx`
+      on `/p/[id]` (remounts on every navigation, including between two
+      different products) fades and rises the whole page in.
+- [x] The product photo gallery now actually auto-advances — every ~3.8s,
+      pausing on hover, resetting on a manual thumbnail click — with a
+      slow Ken-Burns drift on the hero photo so it's never static even
+      when (as for most listings) every "slide" resolves back to the
+      same one verified photo (`ProductGallery.tsx`). Fixed a dormant bug
+      where thumbnails never actually changed the hero photo because no
+      `index` was being passed to `ProductPhoto`.
+- [x] Two more PNGs from the project's `icons/` folder wired up via the
+      same `NavIcon` mask technique: `arrowRight` replaces the literal
+      "Open →" text on admin's "Waiting for you" cards, and `port`
+      replaces a misused shield icon next to the delivery port on the
+      product page.
+- [x] Fixed a stray `.vercel/**` build-output directory (left over from
+      an earlier `vercel deploy`) that ESLint had started linting,
+      producing thousands of irrelevant warnings — added to
+      `eslint.config.mjs`'s ignores alongside `.next/**`.
+- [x] Verified live: `tsc`/`lint`/`build` all clean; confirmed the swipe
+      and gallery auto-advance actually animate via mid-transition
+      screenshots (an `getAttribute('style')` poll looked "frozen" at
+      first because these specific animations run on the compositor via
+      WAAPI and don't touch the inline style string until they finish —
+      a dead end worth remembering); 360/390/1440px sweep across every
+      touched route shows zero overflow and zero console errors.
+
 ## Still not redesigned (layout/icons, not photos)
 
 The old hand-rolled `components/icons/Icons.tsx` (back arrows, camera,

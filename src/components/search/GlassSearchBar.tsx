@@ -69,7 +69,7 @@ export function GlassSearchBar({
         }}
         className={[
           "glass-bar flex items-center transition-[height,padding] duration-300",
-          isFloating ? "h-14 lg:h-16 px-4 lg:px-5" : "h-11 px-3",
+          isFloating ? "h-14 lg:h-16 px-5 lg:px-6 rounded-full overflow-hidden" : "h-11 px-3",
         ].join(" ")}
       >
         <MagnifyingGlass size={isFloating ? 22 : 18} className="text-ink/70 shrink-0" />
@@ -101,14 +101,22 @@ export function GlassSearchBar({
         )}
         <button
           type="submit"
-          className="h-full px-4 lg:px-5 -mr-4 lg:-mr-5 ml-2 bg-ink text-white font-bold shrink-0"
+          className={[
+            "h-full px-4 lg:px-5 ml-2 bg-ink text-white font-bold shrink-0",
+            isFloating ? "-mr-5 lg:-mr-6" : "-mr-4 lg:-mr-5",
+          ].join(" ")}
         >
           Search
         </button>
       </form>
 
       {showPanel && (
-        <div className="glass-panel absolute left-0 right-0 top-[calc(100%+8px)] z-40 p-4 max-h-[70vh] overflow-y-auto">
+        <div
+          className={[
+            "glass-panel absolute left-0 right-0 top-[calc(100%+8px)] z-40 p-4 max-h-[70vh] overflow-y-auto",
+            isFloating ? "rounded-3xl" : "",
+          ].join(" ")}
+        >
           {query.length === 0 ? (
             <>
               {recentSearches.length > 0 && (

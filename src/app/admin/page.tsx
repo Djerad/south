@@ -10,6 +10,7 @@ import { WorldMap } from "@/components/admin/WorldMap";
 import { WorkQueue } from "@/components/admin/WorkQueue";
 import { MoneyChart } from "@/components/admin/MoneyChart";
 import { DonutChart } from "@/components/charts/DonutChart";
+import { NavIcon } from "@/components/icons/NavIcon";
 import { useDemoStore } from "@/store/useDemoStore";
 import { useAllProducts } from "@/store/selectors";
 import { totalToPort } from "@/data/products";
@@ -125,10 +126,13 @@ export default function AdminOverviewPage() {
         <h2 className="ds-heading text-lg mb-3">Waiting for you</h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           {cards.map((c) => (
-            <Link key={c.label} href={c.href} className="border-t-2 border-orange bg-white p-4">
+            <Link key={c.label} href={c.href} className="group border-t-2 border-orange bg-white p-4">
               <p className="text-[32px] ds-heading">{c.value}</p>
               <p className="text-muted mb-3">{c.label}</p>
-              <span className="text-action font-bold">Open →</span>
+              <span className="text-action font-bold flex items-center gap-1.5">
+                Open
+                <NavIcon name="arrowRight" className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+              </span>
             </Link>
           ))}
         </div>

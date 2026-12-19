@@ -5,14 +5,14 @@ import Link from "next/link";
 import { notFound, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { StatusLabel } from "@/components/ui/StatusLabel";
-import { ProductPhoto } from "@/components/media/ProductPhoto";
+import { ProductGallery } from "@/components/product/ProductGallery";
 import { Reviews } from "@/components/product/Reviews";
 import { DeliverToSheet } from "@/components/layout/DeliverToSheet";
+import { NavIcon } from "@/components/icons/NavIcon";
 import {
   IconHeart,
   IconHeartFilled,
   IconUpload,
-  IconShield,
   IconShieldCheck,
   IconChevronLeft,
 } from "@/components/icons/Icons";
@@ -38,7 +38,6 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
   const [shippingMethod, setShippingMethod] = useState(globalShipping);
   const [quantity, setQuantity] = useState<number | undefined>(undefined);
   const [deliverOpen, setDeliverOpen] = useState(false);
-  const [activePhoto, setActivePhoto] = useState(0);
 
   if (!product) notFound();
 
@@ -53,7 +52,6 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
     unitsPerBox: productUnitsPerBox(product),
   });
   const seller = getSeller(product.sellerId);
-  const photoCount = Math.min(product.photoCount, 8);
 
   return (
     <div>
@@ -84,30 +82,7 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
 
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-10">
           <div>
-            <div className="relative bg-page aspect-[4/3] overflow-hidden">
-              <ProductPhoto product={product} sizes="(min-width: 1024px) 55vw, 100vw" priority />
-              <span className="absolute bottom-3 right-3 bg-ink/80 text-white text-[12px] px-2 py-1">
-                {activePhoto + 1} / {product.photoCount}
-              </span>
-              <button
-                onClick={() => toggleSaved(id)}
-                aria-label="Save"
-                className="hidden lg:flex absolute top-3 right-3 p-1"
-              >
-                {saved ? <IconHeartFilled className="w-5 h-5" /> : <IconHeart className="w-5 h-5" />}
-              </button>
-            </div>
-            <div className="hidden lg:flex gap-2 mt-2 overflow-x-auto">
-              {Array.from({ length: photoCount }).map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setActivePhoto(i)}
-                  className={`relative w-20 h-16 shrink-0 bg-page border overflow-hidden ${activePhoto === i ? "border-ink" : "border-line"}`}
-                >
-                  <ProductPhoto product={product} sizes="80px" />
-                </button>
-              ))}
-            </div>
+            <ProductGallery product={product} saved={saved} onToggleSaved={() => toggleSaved(id)} />
 
             <div className="px-4 lg:px-0 py-4 lg:py-6">
               <div className="flex items-center gap-2 mb-2">
@@ -258,7 +233,7 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
             <div className="lg:sticky lg:top-6 border-t lg:border border-line pt-4 lg:pt-6 lg:px-6 lg:pb-6">
               <div className="flex items-center justify-between mb-3">
                 <button onClick={() => setDeliverOpen(true)} className="flex items-center gap-1.5 font-bold text-[15px]">
-                  <IconShield className="w-4 h-4 text-orange" /> {port.country}, {port.city}
+                  <NavIcon name="port" className="w-4 h-4 text-orange" /> {port.country}, {port.city}
                 </button>
                 <button onClick={() => setDeliverOpen(true)} className="text-action underline text-[13px]">
                   Change

@@ -13,6 +13,7 @@ import {
   IconPercent,
   IconClock,
 } from "@/components/icons/Icons";
+import { SidebarLogo } from "@/components/layout/SidebarLogo";
 import { useDemoStore } from "@/store/useDemoStore";
 
 const NAV = [
@@ -56,10 +57,7 @@ export function AdminSidebar() {
   return (
     <aside className="hidden lg:flex w-[220px] shrink-0 bg-ink text-white flex-col min-h-[calc(100dvh-30px)]">
       <div className="px-5 py-5">
-        <div className="flex items-center gap-2 mb-1">
-          <span className="w-5 h-5 bg-orange" aria-hidden />
-          <span className="font-extrabold">SAFE TRADING</span>
-        </div>
+        <SidebarLogo />
         <p className="text-white/50 text-[13px]">Control room</p>
       </div>
       <nav className="flex-1">

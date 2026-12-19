@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
@@ -55,7 +56,9 @@ export function AdminMobileMenu() {
           >
             <div className="flex items-center justify-between px-5 h-14 border-b border-white/15">
               <div className="flex items-center gap-2">
-                <span className="w-5 h-5 bg-orange" aria-hidden />
+                <span className="bg-white p-0.5 shrink-0 inline-flex">
+                  <Image src="/images/logo/safe-trading-icon-512.png" alt="" width={512} height={512} className="w-5 h-5" />
+                </span>
                 <span className="font-extrabold">SAFE TRADING</span>
               </div>
               <button onClick={() => setOpen(false)} aria-label="Close">

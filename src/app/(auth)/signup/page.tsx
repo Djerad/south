@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { CheckCircle } from "@phosphor-icons/react/dist/ssr";
 import { AuthSplit } from "@/components/auth/AuthSplit";
 import { VerifyCodeForm } from "@/components/auth/VerifyCodeForm";
@@ -13,6 +14,12 @@ import { PORTS } from "@/data/ports";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const STEPS = ["Type", "Details", "Code"];
+
+const stepVariants = {
+  enter: (dir: number) => ({ opacity: 0, x: dir * 28 }),
+  center: { opacity: 1, x: 0 },
+  exit: (dir: number) => ({ opacity: 0, x: dir * -28 }),
+};
 
 function passwordStrength(pw: string): { score: number; label: string } {
   let score = 0;
@@ -31,7 +38,13 @@ function SignupForm() {
   const setSignedIn = useDemoStore((s) => s.setSignedIn);
   const setRole = useDemoStore((s) => s.setRole);
 
+  const reduced = useReducedMotion();
   const [step, setStep] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const goToStep = (next: number) => {
+    setDirection(next >= step ? 1 : -1);
+    setStep(next);
+  };
   const [accountType, setAccountType] = useState<"buyer" | "seller">("buyer");
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
@@ -53,7 +66,7 @@ function SignupForm() {
     if (password.length < 6) next.password = "At least 6 characters";
     if (!phone.trim()) next.phone = "Enter your phone number";
     setErrors(next);
-    if (Object.keys(next).length === 0) setStep(2);
+    if (Object.keys(next).length === 0) goToStep(2);
   };
 
   const onVerified = () => {
@@ -86,39 +99,56 @@ function SignupForm() {
       </div>
       <div className="flex gap-1 mb-6">
         {STEPS.map((s, i) => (
-          <div key={s} className={`flex-1 h-1 ${i <= step ? "bg-orange" : "bg-line"}`} />
+          <div key={s} className="flex-1 h-1 bg-line overflow-hidden">
+            <motion.div
+              className="h-full bg-orange"
+              initial={false}
+              animate={{ width: i <= step ? "100%" : "0%" }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+            />
+          </div>
         ))}
       </div>
 
-      {step === 0 && (
-        <>
-          <p className="text-muted mb-4">What brings you to SAFE TRADING?</p>
-          <div className="grid grid-cols-2 gap-3 mb-6">
-            <button
-              onClick={() => setAccountType("buyer")}
-              className={`relative aspect-[4/3] overflow-hidden border-2 ${accountType === "buyer" ? "border-ink" : "border-line"}`}
-            >
-              <Image src="/images/cars/hyundai-tucson-2023-white-1.jpg" alt="" fill sizes="200px" className="object-cover" />
-              <div className="absolute inset-0 bg-ink/40 flex items-end p-3">
-                <span className="text-white font-bold">Buy from Korea</span>
+      <AnimatePresence mode="wait" initial={false} custom={direction}>
+        <motion.div
+          key={step}
+          custom={direction}
+          variants={reduced ? undefined : stepVariants}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          transition={{ duration: 0.25, ease: "easeOut" }}
+        >
+          {step === 0 && (
+            <>
+              <p className="text-muted mb-4">What brings you to SAFE TRADING?</p>
+              <div className="grid grid-cols-2 gap-3 mb-6">
+                <button
+                  onClick={() => setAccountType("buyer")}
+                  className={`relative aspect-[4/3] overflow-hidden border-2 ${accountType === "buyer" ? "border-ink" : "border-line"}`}
+                >
+                  <Image src="/images/cars/hyundai-tucson-2023-white-1.jpg" alt="" fill sizes="200px" className="object-cover" />
+                  <div className="absolute inset-0 bg-ink/40 flex items-end p-3">
+                    <span className="text-white font-bold">Buy from Korea</span>
+                  </div>
+                </button>
+                <button
+                  onClick={() => setAccountType("seller")}
+                  className={`relative aspect-[4/3] overflow-hidden border-2 ${accountType === "seller" ? "border-ink" : "border-line"}`}
+                >
+                  <Image src="/images/banners/genuine-parts-mobis-collage.jpg" alt="" fill sizes="200px" className="object-cover" />
+                  <div className="absolute inset-0 bg-ink/40 flex items-end p-3">
+                    <span className="text-white font-bold">Sell from Korea</span>
+                  </div>
+                </button>
               </div>
-            </button>
-            <button
-              onClick={() => setAccountType("seller")}
-              className={`relative aspect-[4/3] overflow-hidden border-2 ${accountType === "seller" ? "border-ink" : "border-line"}`}
-            >
-              <Image src="/images/banners/genuine-parts-mobis-collage.jpg" alt="" fill sizes="200px" className="object-cover" />
-              <div className="absolute inset-0 bg-ink/40 flex items-end p-3">
-                <span className="text-white font-bold">Sell from Korea</span>
-              </div>
-            </button>
-          </div>
-          <Button fullWidth onClick={() => setStep(1)}>Continue</Button>
-        </>
-      )}
+              <Button fullWidth onClick={() => goToStep(1)}>Continue</Button>
+            </>
+          )}
 
-      {step === 1 && (
-        <form onSubmit={submitDetails} className="space-y-4">
+          {step === 1 && (
+            <form onSubmit={submitDetails} className="space-y-4">
           <Row label="Name" value={name} onChange={setName} error={errors.name} />
           <Row label="Company" value={company} onChange={setCompany} optional />
           <div>
@@ -182,13 +212,15 @@ function SignupForm() {
             )}
           </div>
           <div className="flex gap-3 pt-2">
-            <Button type="button" variant="secondary" onClick={() => setStep(0)}>Back</Button>
+            <Button type="button" variant="secondary" onClick={() => goToStep(0)}>Back</Button>
             <Button type="submit" fullWidth>Continue</Button>
           </div>
-        </form>
-      )}
+            </form>
+          )}
 
-      {step === 2 && <VerifyCodeForm destination={email || "your email"} onVerified={onVerified} />}
+          {step === 2 && <VerifyCodeForm destination={email || "your email"} onVerified={onVerified} />}
+        </motion.div>
+      </AnimatePresence>
 
       {step < 2 && (
         <p className="text-center text-[15px] mt-6">

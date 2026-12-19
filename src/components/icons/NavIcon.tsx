@@ -4,6 +4,8 @@ const SRC = {
   paper: "/icons/nav/paper.png",
   cart: "/icons/nav/shopping-cart.png",
   user: "/icons/nav/user.png",
+  arrowRight: "/icons/nav/arrow-right.png",
+  port: "/icons/nav/port.png",
 } as const;
 
 export type NavIconName = keyof typeof SRC;
