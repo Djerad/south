@@ -6,6 +6,7 @@ export interface PriceTier {
 }
 
 export type SkinType = "All" | "Dry" | "Oily" | "Combination" | "Sensitive";
+export type CosmeticCategory = "Skin care" | "Face";
 
 export interface Cosmetic {
   id: string;
@@ -13,6 +14,7 @@ export interface Cosmetic {
   category: "cosmetics";
   title: string;
   brand: string;
+  cosmeticCategory: CosmeticCategory;
   size: string;
   skinType: SkinType;
   expiryOffset: number;
@@ -38,6 +40,7 @@ export const COSMETICS: Cosmetic[] = [
     category: "cosmetics",
     title: "Cicastim Repair Cream",
     brand: "ACM",
+    cosmeticCategory: "Skin care",
     size: "40 ml",
     skinType: "Sensitive",
     expiryOffset: 540,
@@ -63,6 +66,7 @@ export const COSMETICS: Cosmetic[] = [
     category: "cosmetics",
     title: "Vitamin C Brightening Serum",
     brand: "Garnier",
+    cosmeticCategory: "Skin care",
     size: "30 ml",
     skinType: "All",
     expiryOffset: 420,
@@ -84,6 +88,7 @@ export const COSMETICS: Cosmetic[] = [
     category: "cosmetics",
     title: "Acne Sheet Mask, box of 10",
     brand: "Demo Skin",
+    cosmeticCategory: "Face",
     size: "25 ml x 10",
     skinType: "Oily",
     expiryOffset: 480,
@@ -105,6 +110,7 @@ export const COSMETICS: Cosmetic[] = [
     category: "cosmetics",
     title: "One Step Peptide Collagen Lifting Glow Pad",
     brand: "COSRX",
+    cosmeticCategory: "Face",
     size: "100 pads / 300 ml",
     skinType: "All",
     expiryOffset: 600,
@@ -129,6 +135,7 @@ export const COSMETICS: Cosmetic[] = [
     category: "cosmetics",
     title: "5 PDRN NAD+ Multi Repair Cream",
     brand: "COSRX",
+    cosmeticCategory: "Skin care",
     size: "55 ml",
     skinType: "Dry",
     expiryOffset: 540,
@@ -153,6 +160,7 @@ export const COSMETICS: Cosmetic[] = [
     category: "cosmetics",
     title: "5 PDRN Collagen Hydrogel Eye Patch",
     brand: "COSRX",
+    cosmeticCategory: "Face",
     size: "60 patches",
     skinType: "All",
     expiryOffset: 540,
@@ -174,6 +182,7 @@ export const COSMETICS: Cosmetic[] = [
     category: "cosmetics",
     title: "The Blue Peptide Bakuchiol Plump Glow Serum",
     brand: "COSRX",
+    cosmeticCategory: "Skin care",
     size: "30 ml",
     skinType: "Combination",
     expiryOffset: 480,

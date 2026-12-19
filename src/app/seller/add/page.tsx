@@ -55,6 +55,7 @@ export default function AddProductPage() {
       price: priceNum,
       sellerId: "demo-motors",
       photoCount: category.photos,
+      photos: category.photo ? [category.photo] : [],
       verified: true,
       unitsPerBox: 10,
       minQty: 1,

@@ -6,6 +6,10 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Funnel, X, BookmarkSimple } from "@phosphor-icons/react/dist/ssr";
 import { ProductCard } from "@/components/product/ProductCard";
 import { CarFiltersPanel } from "@/components/catalogue/CarFiltersPanel";
+import { PartsFiltersPanel } from "@/components/catalogue/PartsFiltersPanel";
+import { CosmeticsFiltersPanel } from "@/components/catalogue/CosmeticsFiltersPanel";
+import { SponsoredRow } from "@/components/ads/SponsoredRow";
+import { adsForCategory } from "@/data/ads";
 import { Sheet } from "@/components/ui/Sheet";
 import { Select } from "@/components/ui/Select";
 import { useCatalogueProducts } from "@/store/selectors";
@@ -13,7 +17,32 @@ import { useDemoStore } from "@/store/useDemoStore";
 import { getPort } from "@/data/ports";
 import type { CategoryId } from "@/data/products";
 import type { Car } from "@/data/cars";
-import { parseCarFilters, applyCarFilters, activeFilterChips, type CarFilterState } from "@/lib/carFilters";
+import type { Part } from "@/data/parts";
+import type { Cosmetic } from "@/data/cosmetics";
+import {
+  parseCarFilters,
+  applyCarFilters,
+  activeFilterChips,
+  serializeCarFilters,
+  removeCarFilterChip,
+  type CarFilterState,
+} from "@/lib/carFilters";
+import {
+  parsePartFilters,
+  serializePartFilters,
+  applyPartFilters,
+  partFilterChips,
+  removePartFilterChip,
+  type PartFilterState,
+} from "@/lib/partFilters";
+import {
+  parseCosmeticFilters,
+  serializeCosmeticFilters,
+  applyCosmeticFilters,
+  cosmeticFilterChips,
+  removeCosmeticFilterChip,
+  type CosmeticFilterState,
+} from "@/lib/cosmeticFilters";
 
 const TITLES: Record<CategoryId, string> = {
   cars: "Used cars",
@@ -35,68 +64,66 @@ export default function CategoryPage({ params }: { params: Promise<{ category: C
   const [priceView, setPriceView] = useState<"korea" | "total">(category === "cars" ? "total" : "korea");
   const [savedSearch, setSavedSearch] = useState(false);
 
-  const filters = useMemo(() => parseCarFilters(searchParams), [searchParams]);
+  const carFilters = useMemo(() => parseCarFilters(searchParams), [searchParams]);
+  const partFilters = useMemo(() => parsePartFilters(searchParams), [searchParams]);
+  const cosmeticFilters = useMemo(() => parseCosmeticFilters(searchParams), [searchParams]);
 
-  const serialize = (next: CarFilterState) => {
-    const sp = new URLSearchParams();
-    next.make.forEach((m) => sp.append("make", m));
-    next.model.forEach((m) => sp.append("model", m));
-    next.fuel.forEach((m) => sp.append("fuel", m));
-    next.body.forEach((m) => sp.append("body", m));
-    next.gearbox.forEach((m) => sp.append("gearbox", m));
-    next.drive.forEach((m) => sp.append("drive", m));
-    next.colour.forEach((m) => sp.append("colour", m));
-    if (next.priceFrom != null) sp.set("priceFrom", String(next.priceFrom));
-    if (next.priceTo != null) sp.set("priceTo", String(next.priceTo));
-    if (next.yearFrom != null) sp.set("yearFrom", String(next.yearFrom));
-    if (next.yearTo != null) sp.set("yearTo", String(next.yearTo));
-    if (next.verifiedOnly) sp.set("verified", "1");
-    if (next.inspectedOnly) sp.set("inspected", "1");
-    return sp;
-  };
-
-  const setFilters = (patch: Partial<CarFilterState>) => {
-    const next = { ...filters, ...patch };
-    router.push(`/c/${category}?${serialize(next).toString()}`, { scroll: false });
+  const setFilters = (patch: Record<string, unknown>) => {
+    let sp: URLSearchParams;
+    if (category === "cars") sp = serializeCarFilters({ ...carFilters, ...patch } as CarFilterState);
+    else if (category === "parts") sp = serializePartFilters({ ...partFilters, ...patch } as PartFilterState);
+    else if (category === "cosmetics") sp = serializeCosmeticFilters({ ...cosmeticFilters, ...patch } as CosmeticFilterState);
+    else sp = new URLSearchParams();
+    router.push(`/c/${category}?${sp.toString()}`, { scroll: false });
   };
 
   const removeChip = (key: string) => {
-    if (key === "priceTo") return setFilters({ priceTo: undefined });
-    if (key === "year") return setFilters({ yearFrom: undefined, yearTo: undefined });
-    if (key === "verified") return setFilters({ verifiedOnly: false });
-    if (key === "inspected") return setFilters({ inspectedOnly: false });
-    const [group, value] = key.split(":");
-    if (group === "make") return setFilters({ make: filters.make.filter((v) => v !== value) });
-    if (group === "model") return setFilters({ model: filters.model.filter((v) => v !== value) });
-    if (group === "fuel") return setFilters({ fuel: filters.fuel.filter((v) => v !== value) });
-    if (group === "body") return setFilters({ body: filters.body.filter((v) => v !== value) });
-    if (group === "gearbox") return setFilters({ gearbox: filters.gearbox.filter((v) => v !== value) });
-    if (group === "drive") return setFilters({ drive: filters.drive.filter((v) => v !== value) });
-    if (group === "colour") return setFilters({ colour: filters.colour.filter((v) => v !== value) });
+    if (category === "cars") return setFilters(removeCarFilterChip(carFilters, key));
+    if (category === "parts") return setFilters(removePartFilterChip(partFilters, key));
+    if (category === "cosmetics") return setFilters(removeCosmeticFilterChip(cosmeticFilters, key));
   };
 
-  const filtered = category === "cars" ? applyCarFilters(products as Car[], filters) : products;
+  const filtered =
+    category === "cars"
+      ? applyCarFilters(products as Car[], carFilters)
+      : category === "parts"
+        ? applyPartFilters(products as Part[], partFilters)
+        : category === "cosmetics"
+          ? applyCosmeticFilters(products as Cosmetic[], cosmeticFilters)
+          : products;
   const sorted = [...filtered].sort((a, b) => {
     if (sort === "price-asc") return a.price - b.price;
     if (sort === "price-desc") return b.price - a.price;
     return 0;
   });
-  const chips = category === "cars" ? activeFilterChips(filters) : [];
+  const chips =
+    category === "cars"
+      ? activeFilterChips(carFilters)
+      : category === "parts"
+        ? partFilterChips(partFilters)
+        : category === "cosmetics"
+          ? cosmeticFilterChips(cosmeticFilters)
+          : [];
+  const hasFilters = category === "cars" || category === "parts" || category === "cosmetics";
 
   // When nothing matches, name one filter to drop so the visitor isn't stuck.
   const relaxSuggestion = (() => {
-    if (sorted.length > 0 || category !== "cars") return null;
-    for (const key of ["priceTo", "yearFrom", "make", "body", "fuel", "gearbox", "drive", "colour"] as const) {
-      const base = { ...filters } as CarFilterState;
-      if (key === "priceTo") base.priceTo = undefined;
-      else if (key === "yearFrom") {
-        base.yearFrom = undefined;
-        base.yearTo = undefined;
-      } else base[key] = [];
-      if (applyCarFilters(products as Car[], base).length > 0) {
-        return { key, label: chips.find((c) => c.key.startsWith(key))?.label ?? key };
+    if (sorted.length > 0) return null;
+    if (category === "cars") {
+      for (const key of ["priceTo", "yearFrom", "make", "body", "fuel", "gearbox", "drive", "colour"] as const) {
+        const base = { ...carFilters } as CarFilterState;
+        if (key === "priceTo") base.priceTo = undefined;
+        else if (key === "yearFrom") {
+          base.yearFrom = undefined;
+          base.yearTo = undefined;
+        } else base[key] = [];
+        if (applyCarFilters(products as Car[], base).length > 0) {
+          return { key, label: chips.find((c) => c.key.startsWith(key))?.label ?? key };
+        }
       }
+      return null;
     }
+    if (hasFilters && chips.length > 0) return { key: "__all__", label: "all filters" };
     return null;
   })();
 
@@ -107,7 +134,7 @@ export default function CategoryPage({ params }: { params: Promise<{ category: C
       </div>
 
       <div className="max-w-[1280px] mx-auto px-4 lg:px-6 py-4 lg:py-6 flex gap-8">
-        {category === "cars" && (
+        {hasFilters && (
           <aside className="hidden lg:block w-[260px] shrink-0">
             <div className="flex items-center justify-between mb-4">
               <h2 className="ds-heading text-lg">Filters</h2>
@@ -115,7 +142,11 @@ export default function CategoryPage({ params }: { params: Promise<{ category: C
                 Clear all
               </button>
             </div>
-            <CarFiltersPanel cars={products as Car[]} filters={filters} onChange={setFilters} />
+            {category === "cars" && <CarFiltersPanel cars={products as Car[]} filters={carFilters} onChange={setFilters} />}
+            {category === "parts" && <PartsFiltersPanel parts={products as Part[]} filters={partFilters} onChange={setFilters} />}
+            {category === "cosmetics" && (
+              <CosmeticsFiltersPanel cosmetics={products as Cosmetic[]} filters={cosmeticFilters} onChange={setFilters} />
+            )}
           </aside>
         )}
 
@@ -129,7 +160,7 @@ export default function CategoryPage({ params }: { params: Promise<{ category: C
               {TITLES[category]} <span className="text-lg font-normal text-muted">{sorted.length} available</span>
             </h1>
             <div className="flex items-center gap-3">
-              {category === "cars" && (
+              {hasFilters && (
                 <button
                   onClick={() => setSavedSearch((v) => !v)}
                   className={`h-11 px-4 border font-bold flex items-center gap-2 ${
@@ -214,12 +245,19 @@ export default function CategoryPage({ params }: { params: Promise<{ category: C
             </div>
           )}
 
+          <SponsoredRow ads={adsForCategory(category)} />
+
           {sorted.length === 0 ? (
             <div className="py-16 text-center">
               <p className="font-bold text-ink mb-1">No {category} match these filters.</p>
               {relaxSuggestion && (
-                <button onClick={() => removeChip(relaxSuggestion.key)} className="text-action font-bold">
-                  Remove &quot;{relaxSuggestion.label}&quot; to see results
+                <button
+                  onClick={() =>
+                    relaxSuggestion.key === "__all__" ? router.push(`/c/${category}`) : removeChip(relaxSuggestion.key)
+                  }
+                  className="text-action font-bold"
+                >
+                  {relaxSuggestion.key === "__all__" ? "Clear all filters to see results" : `Remove "${relaxSuggestion.label}" to see results`}
                 </button>
               )}
             </div>
@@ -233,14 +271,14 @@ export default function CategoryPage({ params }: { params: Promise<{ category: C
         </div>
       </div>
 
-      {category === "cars" && (
+      {hasFilters && (
         <Sheet
           open={filtersOpen}
           onClose={() => setFiltersOpen(false)}
           title="Filters"
           footer={
             <button onClick={() => setFiltersOpen(false)} className="w-full h-12 bg-action text-white font-bold">
-              Show {sorted.length} {sorted.length === 1 ? "car" : "cars"}
+              Show {sorted.length} {sorted.length === 1 ? TITLES[category].replace(/s$/, "").toLowerCase() : TITLES[category].toLowerCase()}
             </button>
           }
         >
@@ -249,7 +287,11 @@ export default function CategoryPage({ params }: { params: Promise<{ category: C
               Clear all
             </button>
           </div>
-          <CarFiltersPanel cars={products as Car[]} filters={filters} onChange={setFilters} />
+          {category === "cars" && <CarFiltersPanel cars={products as Car[]} filters={carFilters} onChange={setFilters} />}
+          {category === "parts" && <PartsFiltersPanel parts={products as Part[]} filters={partFilters} onChange={setFilters} />}
+          {category === "cosmetics" && (
+            <CosmeticsFiltersPanel cosmetics={products as Cosmetic[]} filters={cosmeticFilters} onChange={setFilters} />
+          )}
         </Sheet>
       )}
     </div>

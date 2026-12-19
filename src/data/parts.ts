@@ -7,6 +7,7 @@ export type ListingStatus =
   | "Rejected";
 
 export type PartCondition = "new" | "used";
+export type PartType = "Lighting" | "Brakes" | "Body" | "Engine and transmission";
 
 export interface Part {
   id: string;
@@ -15,6 +16,7 @@ export interface Part {
   title: string;
   sku: string;
   brand?: string;
+  partType: PartType;
   condition: PartCondition;
   side?: "Left" | "Right" | "Front" | "Rear";
   price: number;
@@ -41,6 +43,7 @@ export const PARTS: Part[] = [
     category: "parts",
     title: "LED headlight, left",
     sku: "DEMO-92101",
+    partType: "Lighting",
     condition: "used",
     side: "Left",
     price: 180,
@@ -61,6 +64,7 @@ export const PARTS: Part[] = [
     category: "parts",
     title: "LED headlight, right",
     sku: "DEMO-92102",
+    partType: "Lighting",
     condition: "used",
     side: "Right",
     price: 180,
@@ -82,6 +86,7 @@ export const PARTS: Part[] = [
     category: "parts",
     title: "Alternator",
     sku: "DEMO-37300",
+    partType: "Engine and transmission",
     condition: "used",
     price: 95,
     sellerId: "demo-motors",
@@ -101,6 +106,7 @@ export const PARTS: Part[] = [
     category: "parts",
     title: "Front brake discs, pair",
     sku: "DEMO-51712",
+    partType: "Brakes",
     condition: "new",
     side: "Front",
     price: 70,
@@ -121,6 +127,7 @@ export const PARTS: Part[] = [
     category: "parts",
     title: "Front brake pads, set",
     sku: "DEMO-51988",
+    partType: "Brakes",
     condition: "new",
     side: "Front",
     price: 55,
@@ -142,6 +149,7 @@ export const PARTS: Part[] = [
     title: "Brake caliper, front",
     sku: "HIMANDO-10452",
     brand: "Hi-Mando",
+    partType: "Brakes",
     condition: "new",
     side: "Front",
     price: 120,
@@ -162,6 +170,7 @@ export const PARTS: Part[] = [
     category: "parts",
     title: "Front bumper cover",
     sku: "DEMO-60214",
+    partType: "Body",
     condition: "used",
     side: "Front",
     price: 140,
@@ -182,6 +191,7 @@ export const PARTS: Part[] = [
     category: "parts",
     title: "Engine assembly, 2.0 diesel",
     sku: "DEMO-70011",
+    partType: "Engine and transmission",
     condition: "used",
     price: 2450,
     sellerId: "demo-motors",
@@ -202,6 +212,7 @@ export const PARTS: Part[] = [
     category: "parts",
     title: "Automatic gearbox, 6-speed",
     sku: "DEMO-71340",
+    partType: "Engine and transmission",
     condition: "used",
     price: 980,
     sellerId: "seoul-auto-demo",

@@ -107,6 +107,79 @@ product photo in the app.
       `/login?from=/account`; 360–1440px sweep on all four auth routes
       shows zero overflow
 
+## Phase 5 — fixes and polish, by request (done)
+
+A batch of concrete fixes and additions requested after using the app:
+
+- [x] Bottom nav icons: the buyer bottom bar (Home, Browse, Quotes, Orders,
+      Account) now uses the 5 PNGs supplied in the project's root `icons/`
+      folder (copied to `public/icons/nav/`), recoloured via CSS
+      `mask-image` (`NavIcon.tsx`) so they pick up the active/inactive
+      ink/muted colours like any other icon. Seller bottom bar reuses the
+      cart and paper icons for Orders/Earnings; Dashboard/Listings/Add keep
+      their existing icons (no matching asset for those concepts).
+- [x] Admin approvals: the per-photo condition grid showed each photo
+      shrunk to 40×40px inside a padded cell — now the photo fills the
+      whole square tile with the label as a caption overlay.
+- [x] Catalogue filters for parts (part type, condition, side, price,
+      verified) and cosmetics (category, brand, skin type, price,
+      verified) — same URL-driven filter/chip pattern as cars
+      (`src/lib/partFilters.ts`, `cosmeticFilters.ts`, the matching
+      `*FiltersPanel` components). Added a `partType` field to every part
+      and a `cosmeticCategory` ("Skin care" / "Face") field to every
+      cosmetic so the new filters have real data to group by.
+- [x] Fixed a real crash: adding a product via `/seller/add` built the
+      new listing without a `photos` array, so `ProductPhoto` threw on
+      `product.photos[0]` the moment it rendered in `/seller/listings`.
+      Now the submitted product carries the category's representative
+      photo, and `ProductPhoto` also guards against a missing array.
+- [x] Home "Shop by body type": the large SUV tile was being stretched by
+      its sibling 3-tile stack to a much taller box than its own aspect
+      ratio implied, so a landscape product photo got cover-cropped down
+      to a tight close-up. Tile now sizes to its own aspect ratio
+      (`lg:items-start`), fixing the "very zoomed" look.
+- [x] Home "Price to your port" rebuilt around the same dark d3-geo world
+      map used for admin/order tracking (animated dashed route, looping
+      ship marker, transit-time and RoRo badges) instead of a static
+      2px progress line — a real animated map, not a cosmetic bar. Also
+      fixed a stale-state bug where the header text could show a
+      different port than the highlighted country button.
+      Added `transitDays` to every port for the "X–Y days at sea" line.
+- [x] Sponsored ads: `src/data/ads.ts` + `AdBanner` (large, home) and
+      `SponsoredRow` (small cards, catalogue pages) using the brand
+      collage photos already in `public/images/banners`, clearly labelled
+      "Sponsored", linking to real, non-empty filtered catalogue views.
+- [x] Buyer reviews on the product page: name, country with its flag,
+      star rating (average + distribution bars), and a written review —
+      deterministic per-product fake data (`src/data/reviews.ts`), not
+      randomised on every render.
+- [x] Signup "Country" field: the native `<select>` text rendered below
+      its own bordered box instead of inside it. Root cause: `flag-icons`
+      ships unlayered CSS that always beats Tailwind's layered
+      `absolute`/`translate` utilities on the flag span regardless of
+      specificity, so the absolutely-positioned flag silently stayed
+      `position: relative`. Fixed with an inline style on that one flag
+      (guaranteed to win), rather than touching the shared `.fi` class.
+- [x] Glass search bar background opacity raised (0.72 → 0.92) so it
+      reads as white over the hero photo rather than a grey smudge.
+- [x] Admin dashboard: fixed a latent bug where "Buyers by country" only
+      recognised 4 of the 15 supported countries (a Chile quote in the
+      seed data got an invalid flag) — now derived from the full `PORTS`
+      list. Added two new panels: "Revenue by category" (donut) and
+      "Sellers by revenue" (bar list), both from real order data.
+- [x] Seller dashboard: added an isometric 3D bar chart
+      (`components/charts/Bar3DChart.tsx`, shaded front/top/side faces
+      per bar) for "Earnings, last 14 days", and a donut chart
+      (`components/charts/DonutChart.tsx`) for "Listings by category" —
+      both deliberately distinct from the admin control room's flat
+      charts. `generateSalesSeries()` now takes a seed/scale so the
+      seller's smaller daily figures don't reuse the platform-wide curve.
+- [x] Verified live: full `tsc`/`lint`/`build` clean; reproduced and
+      confirmed the seller/add → listings crash is gone (new listing
+      renders with its photo, no console errors); 360/390/1440px sweep
+      across every touched route shows zero overflow and zero console
+      errors.
+
 ## Still not redesigned (layout/icons, not photos)
 
 The old hand-rolled `components/icons/Icons.tsx` (back arrows, camera,

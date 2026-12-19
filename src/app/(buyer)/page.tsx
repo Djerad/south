@@ -11,11 +11,13 @@ import { BrandRow } from "@/components/home/BrandRow";
 import { PriceToPort } from "@/components/home/PriceToPort";
 import { GlassSearchBar } from "@/components/search/GlassSearchBar";
 import { ProductCard } from "@/components/product/ProductCard";
+import { AdBanner } from "@/components/ads/AdBanner";
 import { Button } from "@/components/ui/Button";
 import { useDemoStore } from "@/store/useDemoStore";
 import { useAllProducts, useCatalogueProducts } from "@/store/selectors";
 import { groupCarsByModel } from "@/lib/carModels";
 import { formatUSD } from "@/lib/pricing";
+import { ADS } from "@/data/ads";
 import type { Car } from "@/data/cars";
 
 export default function HomePage() {
@@ -89,6 +91,10 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="max-w-[1280px] mx-auto px-4 lg:px-6 pb-10 lg:pb-14">
+        <AdBanner ad={ADS[0]} />
+      </section>
+
       <section className="bg-white border-y border-line py-10 lg:py-14">
         <div className="max-w-[1280px] mx-auto px-4 lg:px-6">
           <h2 className="ds-heading text-[22px] lg:text-[28px] text-ink mb-5">Shop by body type</h2>
@@ -115,6 +121,10 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="max-w-[1280px] mx-auto px-4 lg:px-6 pb-10 lg:pb-14">
+        <AdBanner ad={ADS[2]} />
       </section>
 
       <section className="max-w-[1280px] mx-auto px-4 lg:px-6 py-10 lg:py-14">

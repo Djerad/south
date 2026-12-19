@@ -5,11 +5,16 @@ import { Button } from "@/components/ui/Button";
 import { ProductPhoto } from "@/components/media/ProductPhoto";
 import { StatusLabel } from "@/components/ui/StatusLabel";
 import { IconPlus } from "@/components/icons/Icons";
+import { Bar3DChart } from "@/components/charts/Bar3DChart";
+import { DonutChart } from "@/components/charts/DonutChart";
 import { useDemoStore } from "@/store/useDemoStore";
 import { useAllProducts, useSellerProducts, useSellerQuotes, useSellerOrders } from "@/store/selectors";
 import { productSellerCity, totalToPort } from "@/data/products";
 import { sellerCommission, formatUSD } from "@/lib/pricing";
-import { formatDate } from "@/data/today";
+import { formatDate, formatDateShort } from "@/data/today";
+import { generateSalesSeries } from "@/lib/salesHistory";
+
+const EARNINGS_SERIES = generateSalesSeries(14, 1337, 1800, 1400);
 
 const SELLER_ID = "demo-motors";
 
@@ -138,6 +143,39 @@ export default function SellerDashboardPage() {
             <p className="text-[28px] font-extrabold">{s.value}</p>
           </div>
         ))}
+      </div>
+
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-6 mb-6">
+        <div className="border border-line mb-6 lg:mb-0">
+          <div className="flex items-end justify-between px-4 py-3 border-b border-line">
+            <h2 className="font-extrabold text-lg">Earnings, last 14 days</h2>
+            <p className="text-right">
+              <span className="text-muted text-[13px] block">You receive, after commission</span>
+              <span className="font-extrabold text-lg tabular-nums">
+                USD {formatUSD(EARNINGS_SERIES.reduce((sum, d) => sum + (d.value - sellerCommission(d.value)), 0))}
+              </span>
+            </p>
+          </div>
+          <div className="px-4 py-4">
+            <Bar3DChart
+              data={EARNINGS_SERIES.map((d) => ({
+                label: formatDateShort(d.day - EARNINGS_SERIES.length),
+                value: d.value - sellerCommission(d.value),
+              }))}
+            />
+          </div>
+        </div>
+        <div className="border border-line h-fit">
+          <h2 className="font-extrabold text-lg px-4 py-3 border-b border-line">Listings by category</h2>
+          <div className="px-4 py-5">
+            <DonutChart
+              slices={[
+                { label: "Cars", value: products.filter((p) => p.category === "cars").length, color: "var(--color-orange)" },
+                { label: "Parts", value: products.filter((p) => p.category === "parts").length, color: "var(--color-ink)" },
+              ].filter((s) => s.value > 0)}
+            />
+          </div>
+        </div>
       </div>
 
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-6">

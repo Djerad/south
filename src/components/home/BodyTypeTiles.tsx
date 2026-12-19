@@ -25,7 +25,7 @@ export function BodyTypeTiles({ cars }: { cars: Car[] }) {
   const [large, ...rest] = entries;
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4 lg:items-start">
       <Tile body={large[0]} photo={large[1].photo} count={large[1].count} large />
       <div className="grid grid-cols-2 lg:grid-cols-1 gap-3 lg:gap-4">
         {rest.map(([body, data]) => (
@@ -41,7 +41,7 @@ function Tile({ body, photo, count, large }: { body: string; photo: string; coun
   return (
     <Link
       href={`/c/cars?body=${body}`}
-      className={`relative block overflow-hidden group ${large ? "aspect-[4/3] lg:aspect-[4/5]" : "aspect-[4/3] lg:aspect-[16/10]"}`}
+      className={`relative block overflow-hidden group ${large ? "aspect-[4/3] lg:aspect-[16/11]" : "aspect-[4/3] lg:aspect-[16/10]"}`}
     >
       <Image
         src={photo}
@@ -50,7 +50,7 @@ function Tile({ body, photo, count, large }: { body: string; photo: string; coun
         sizes={large ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 50vw, 50vw"}
         placeholder={blurDataURL ? "blur" : "empty"}
         blurDataURL={blurDataURL}
-        className="object-cover transition-transform duration-500 group-hover:scale-105"
+        className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
       <div className="absolute bottom-0 left-0 p-4">

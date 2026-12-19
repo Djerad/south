@@ -18,18 +18,20 @@ export interface DayPoint {
   priorValue: number;
 }
 
-export function generateSalesSeries(days = 30): DayPoint[] {
-  const rand = seededRandom(42);
+export function generateSalesSeries(days = 30, seed = 42, startValue = 14000, startPrior = 11000): DayPoint[] {
+  const rand = seededRandom(seed);
   const points: DayPoint[] = [];
-  let base = 14000;
-  let priorBase = 11000;
+  let base = startValue;
+  let priorBase = startPrior;
+  const step = startValue * 0.157;
+  const priorStep = startPrior * 0.145;
   for (let i = 0; i < days; i++) {
     const weekday = i % 7;
     const weekendDip = weekday === 5 || weekday === 6 ? 0.7 : 1;
-    base += (rand() - 0.42) * 2200;
-    base = Math.max(6000, base);
-    priorBase += (rand() - 0.45) * 1600;
-    priorBase = Math.max(4000, priorBase);
+    base += (rand() - 0.42) * step;
+    base = Math.max(startValue * 0.43, base);
+    priorBase += (rand() - 0.45) * priorStep;
+    priorBase = Math.max(startPrior * 0.36, priorBase);
     points.push({
       day: i + 1,
       value: Math.round(base * weekendDip),

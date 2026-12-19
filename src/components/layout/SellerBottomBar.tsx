@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import { IconChart, IconGrid, IconPlus, IconBox, IconCard } from "@/components/icons/Icons";
+import { IconChart, IconGrid, IconPlus } from "@/components/icons/Icons";
+import { NavIcon } from "@/components/icons/NavIcon";
 import { useUiStore } from "@/store/useUiStore";
 import { useSellerProducts, useSellerQuotes, useSellerOrders } from "@/store/selectors";
 
@@ -13,8 +14,8 @@ const ITEMS = [
   { href: "/seller", label: "Dashboard", icon: IconChart },
   { href: "/seller/listings", label: "Listings", icon: IconGrid },
   { href: "/seller/add", label: "Add", icon: IconPlus },
-  { href: "/seller/orders", label: "Orders", icon: IconBox },
-  { href: "/seller/earnings", label: "Earnings", icon: IconCard },
+  { href: "/seller/orders", label: "Orders", icon: "cart" as const },
+  { href: "/seller/earnings", label: "Earnings", icon: "paper" as const },
 ];
 
 export function SellerBottomBar() {
@@ -47,7 +48,11 @@ export function SellerBottomBar() {
               <motion.span layoutId="seller-bottom-indicator" className="absolute top-0 left-3 right-3 h-[2px] bg-orange" />
             )}
             <span className="relative">
-              <item.icon className={`w-6 h-6 ${active ? "text-ink" : "text-muted"}`} />
+              {typeof item.icon === "string" ? (
+                <NavIcon name={item.icon} className={`w-6 h-6 ${active ? "text-ink" : "text-muted"}`} />
+              ) : (
+                <item.icon className={`w-6 h-6 ${active ? "text-ink" : "text-muted"}`} />
+              )}
               {badge > 0 && (
                 <span className="absolute -top-1 -right-2 min-w-[16px] h-4 px-1 bg-action text-white text-[10px] font-bold flex items-center justify-center">
                   {badge}

@@ -123,12 +123,16 @@ function SignupForm() {
           <Row label="Company" value={company} onChange={setCompany} optional />
           <div>
             <label className="block text-[15px] font-bold text-ink mb-1.5">Country</label>
-            <div className="relative h-[46px] border border-field">
-              <span className={`fi fi-${country.iso2} absolute left-3 top-1/2 -translate-y-1/2 w-5 h-3.5`} aria-hidden />
+            <div className="relative h-[46px] border border-field flex items-center">
+              <span
+                className={`fi fi-${country.iso2} w-5 h-3.5 z-10`}
+                style={{ position: "absolute", left: "12px", top: "50%", transform: "translateY(-50%)" }}
+                aria-hidden
+              />
               <select
                 value={countryId}
                 onChange={(e) => setCountryId(e.target.value)}
-                className="w-full h-full pl-10 pr-3 text-base outline-none appearance-none bg-transparent"
+                className="w-full h-full flex items-center pl-10 pr-3 text-base outline-none appearance-none bg-transparent"
               >
                 {PORTS.map((p) => (
                   <option key={p.id} value={p.id}>{p.country}</option>

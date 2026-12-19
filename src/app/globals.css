@@ -109,7 +109,7 @@ textarea {
 /* Glass search bar + floating panels: the only places blur/shadow are
    allowed. White at 72%, blur 20px, saturate 180%, 1px white border. */
 .glass-bar {
-  background: rgb(255 255 255 / 0.72);
+  background: rgb(255 255 255 / 0.92);
   backdrop-filter: blur(20px) saturate(1.8);
   -webkit-backdrop-filter: blur(20px) saturate(1.8);
   border: 1px solid rgb(255 255 255 / 1);

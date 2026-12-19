@@ -6,6 +6,7 @@ import { notFound, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { StatusLabel } from "@/components/ui/StatusLabel";
 import { ProductPhoto } from "@/components/media/ProductPhoto";
+import { Reviews } from "@/components/product/Reviews";
 import { DeliverToSheet } from "@/components/layout/DeliverToSheet";
 import {
   IconHeart,
@@ -325,6 +326,10 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
               )}
             </div>
           </aside>
+        </div>
+
+        <div className="px-4 lg:px-0 pt-8 lg:pt-10 pb-28 lg:pb-16 border-t border-line mt-8 lg:mt-10 max-w-[800px]">
+          <Reviews productId={product.id} kind={product.kind} />
         </div>
       </div>
 

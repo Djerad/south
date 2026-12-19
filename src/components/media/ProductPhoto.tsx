@@ -24,7 +24,8 @@ export function ProductPhoto({
   sizes?: string;
   priority?: boolean;
 }) {
-  const src = product.photos[index] ?? product.photos[0];
+  const photos = product.photos ?? [];
+  const src = photos[index] ?? photos[0];
   if (!src) return null;
   const blurDataURL = (blurMap as Record<string, string>)[src];
   return (

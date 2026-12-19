@@ -53,6 +53,40 @@ export function applyCarFilters(cars: Car[], f: CarFilterState): Car[] {
   });
 }
 
+export function serializeCarFilters(f: CarFilterState): URLSearchParams {
+  const sp = new URLSearchParams();
+  f.make.forEach((m) => sp.append("make", m));
+  f.model.forEach((m) => sp.append("model", m));
+  f.fuel.forEach((m) => sp.append("fuel", m));
+  f.body.forEach((m) => sp.append("body", m));
+  f.gearbox.forEach((m) => sp.append("gearbox", m));
+  f.drive.forEach((m) => sp.append("drive", m));
+  f.colour.forEach((m) => sp.append("colour", m));
+  if (f.priceFrom != null) sp.set("priceFrom", String(f.priceFrom));
+  if (f.priceTo != null) sp.set("priceTo", String(f.priceTo));
+  if (f.yearFrom != null) sp.set("yearFrom", String(f.yearFrom));
+  if (f.yearTo != null) sp.set("yearTo", String(f.yearTo));
+  if (f.verifiedOnly) sp.set("verified", "1");
+  if (f.inspectedOnly) sp.set("inspected", "1");
+  return sp;
+}
+
+export function removeCarFilterChip(f: CarFilterState, key: string): Partial<CarFilterState> {
+  if (key === "priceTo") return { priceTo: undefined };
+  if (key === "year") return { yearFrom: undefined, yearTo: undefined };
+  if (key === "verified") return { verifiedOnly: false };
+  if (key === "inspected") return { inspectedOnly: false };
+  const [group, value] = key.split(":");
+  if (group === "make") return { make: f.make.filter((v) => v !== value) };
+  if (group === "model") return { model: f.model.filter((v) => v !== value) };
+  if (group === "fuel") return { fuel: f.fuel.filter((v) => v !== value) };
+  if (group === "body") return { body: f.body.filter((v) => v !== value) };
+  if (group === "gearbox") return { gearbox: f.gearbox.filter((v) => v !== value) };
+  if (group === "drive") return { drive: f.drive.filter((v) => v !== value) };
+  if (group === "colour") return { colour: f.colour.filter((v) => v !== value) };
+  return {};
+}
+
 export function activeFilterChips(f: CarFilterState): { key: string; label: string }[] {
   const chips: { key: string; label: string }[] = [];
   if (f.priceTo != null) chips.push({ key: "priceTo", label: `Price: up to ${f.priceTo.toLocaleString("en-US")}` });

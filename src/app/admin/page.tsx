@@ -9,15 +9,25 @@ import { useAdminBadges } from "@/components/layout/AdminSidebar";
 import { WorldMap } from "@/components/admin/WorldMap";
 import { WorkQueue } from "@/components/admin/WorkQueue";
 import { MoneyChart } from "@/components/admin/MoneyChart";
+import { DonutChart } from "@/components/charts/DonutChart";
 import { useDemoStore } from "@/store/useDemoStore";
 import { useAllProducts } from "@/store/selectors";
 import { totalToPort } from "@/data/products";
+import { PORTS } from "@/data/ports";
+import { SELLERS } from "@/data/sellers";
 import { sellerCommission, formatUSD } from "@/lib/pricing";
 import { formatDate } from "@/data/today";
 import { generateSalesSeries } from "@/lib/salesHistory";
 import { groupCarsByModel } from "@/lib/carModels";
 import type { Car } from "@/data/cars";
 import blurMap from "@/data/blur-placeholders.json";
+
+const CATEGORY_COLORS: Record<string, string> = {
+  cars: "var(--color-orange)",
+  parts: "var(--color-ink)",
+  cosmetics: "#d97757",
+  other: "var(--color-muted)",
+};
 
 export default function AdminOverviewPage() {
   const badges = useAdminBadges();
@@ -60,7 +70,7 @@ export default function AdminOverviewPage() {
   const maxScore = Math.max(1, ...bestModels.map((m) => m.score));
 
   const buyerCountries = new Map<string, { count: number; iso2: string }>();
-  const isoByCountry: Record<string, string> = { UAE: "ae", Albania: "al", Algeria: "dz", Kenya: "ke" };
+  const isoByCountry: Record<string, string> = Object.fromEntries(PORTS.map((p) => [p.country, p.iso2]));
   for (const q of quotes) {
     const iso = isoByCountry[q.buyer.country] ?? "un";
     const existing = buyerCountries.get(q.buyer.country);
@@ -73,6 +83,21 @@ export default function AdminOverviewPage() {
   }
   const countryRows = Array.from(buyerCountries.entries()).sort((a, b) => b[1].count - a[1].count);
   const maxCountry = Math.max(1, ...countryRows.map(([, v]) => v.count));
+
+  const revenueByCategory = new Map<string, number>();
+  const revenueBySeller = new Map<string, number>();
+  for (const o of paidOrders) {
+    const product = products.find((p) => p.id === o.productId);
+    if (!product) continue;
+    const goods = totalToPort(product, o.portId, o.shippingMethod, o.quantity).goods;
+    revenueByCategory.set(product.category, (revenueByCategory.get(product.category) ?? 0) + goods);
+    revenueBySeller.set(product.sellerId, (revenueBySeller.get(product.sellerId) ?? 0) + goods);
+  }
+  const categorySlices = Array.from(revenueByCategory.entries())
+    .map(([category, value]) => ({ label: category.charAt(0).toUpperCase() + category.slice(1), value, color: CATEGORY_COLORS[category] ?? "var(--color-muted)" }))
+    .sort((a, b) => b.value - a.value);
+  const sellerRows = SELLERS.map((s) => ({ seller: s, revenue: revenueBySeller.get(s.id) ?? 0 })).sort((a, b) => b.revenue - a.revenue);
+  const maxSellerRevenue = Math.max(1, ...sellerRows.map((r) => r.revenue));
 
   const cards = [
     { label: "Seller to approve", value: badges.approvals > 0 ? 1 : 0, href: "/admin/approvals" },
@@ -203,6 +228,32 @@ export default function AdminOverviewPage() {
                 </div>
               ))}
               {countryRows.length === 0 && <p className="text-muted text-[13px]">No buyers yet.</p>}
+            </div>
+          </div>
+        </div>
+
+        <div className="lg:grid lg:grid-cols-2 gap-6 mb-6">
+          <div className="border border-line p-5 mb-6 lg:mb-0">
+            <h2 className="ds-heading text-lg mb-4">Revenue by category</h2>
+            {categorySlices.length > 0 ? (
+              <DonutChart slices={categorySlices} />
+            ) : (
+              <p className="text-muted text-[13px]">No paid orders yet.</p>
+            )}
+          </div>
+
+          <div className="border border-line p-5">
+            <h2 className="ds-heading text-lg mb-4">Sellers by revenue</h2>
+            <div className="space-y-3">
+              {sellerRows.map((r) => (
+                <div key={r.seller.id} className="flex items-center gap-3">
+                  <span className="w-32 text-[13px] truncate">{r.seller.name}</span>
+                  <div className="flex-1 h-2 bg-page">
+                    <div className="h-full bg-orange" style={{ width: `${(r.revenue / maxSellerRevenue) * 100}%` }} />
+                  </div>
+                  <span className="font-bold w-20 text-right text-[13px] tabular-nums">USD {formatUSD(r.revenue)}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>

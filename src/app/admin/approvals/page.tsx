@@ -124,25 +124,27 @@ export default function AdminApprovalsPage() {
                       <span className="text-status-red-text font-bold text-[13px]">7 of 8, one is missing</span>
                     )}
                   </div>
-                  <div className="grid grid-cols-4 gap-3 mb-6">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
                     {CAR_PHOTOS.map((label) => {
                       const missing = listing.missingPhoto === label;
                       return (
                         <div
                           key={label}
-                          className={`aspect-square bg-page flex flex-col items-center justify-center gap-1 p-2 ${
-                            missing ? "border-2 border-status-red-text bg-status-red-bg" : ""
+                          className={`relative aspect-square bg-page overflow-hidden ${
+                            missing ? "border-2 border-status-red-text" : ""
                           }`}
                         >
                           {missing ? (
-                            <>
-                              <span className="text-status-red-text text-xl">📷</span>
+                            <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-status-red-bg p-2">
+                              <span className="text-status-red-text text-2xl">📷</span>
                               <span className="text-status-red-text text-[12px] font-bold text-center">No {label.toLowerCase()} photo</span>
-                            </>
+                            </div>
                           ) : (
                             <>
-                              <div className="relative w-10 h-10 overflow-hidden"><ProductPhoto product={listing} sizes="40px" /></div>
-                              <span className="text-[12px] text-center">{label}</span>
+                              <ProductPhoto product={listing} sizes="(min-width: 1024px) 160px, 45vw" />
+                              <span className="absolute bottom-0 inset-x-0 bg-ink/70 text-white text-[12px] font-bold text-center py-1.5">
+                                {label}
+                              </span>
                             </>
                           )}
                         </div>
