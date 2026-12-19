@@ -17,13 +17,18 @@ export function QuickSearch() {
   const orders = useDemoStore((s) => s.orders);
   const quotes = useDemoStore((s) => s.quotes);
 
+  const close = () => {
+    setOpen(false);
+    setQuery("");
+  };
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setOpen((v) => !v);
       }
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") close();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -31,7 +36,6 @@ export function QuickSearch() {
 
   useEffect(() => {
     if (open) setTimeout(() => inputRef.current?.focus(), 50);
-    else setQuery("");
   }, [open]);
 
   if (typeof document === "undefined") return null;
@@ -44,7 +48,7 @@ export function QuickSearch() {
 
   const go = (href: string) => {
     router.push(href);
-    setOpen(false);
+    close();
   };
 
   return createPortal(
@@ -56,7 +60,7 @@ export function QuickSearch() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setOpen(false)}
+            onClick={close}
           />
           <motion.div
             role="dialog"

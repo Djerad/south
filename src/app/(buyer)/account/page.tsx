@@ -3,39 +3,46 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import {
+  Bell,
+  Heart,
+  ClockCounterClockwise,
+  FileText,
+  Globe,
+  CreditCard,
+  CaretRight,
+  Info,
+  Package,
+  SignOut,
+  BookmarkSimple,
+} from "@phosphor-icons/react/dist/ssr";
 import { Sheet } from "@/components/ui/Sheet";
 import { Field } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
+import { ProductPhoto } from "@/components/media/ProductPhoto";
 import { DeliverToSheet } from "@/components/layout/DeliverToSheet";
-import {
-  IconBell,
-  IconHeart,
-  IconClock,
-  IconDocument,
-  IconShield,
-  IconGrid,
-  IconCard,
-  IconChevronRight,
-  IconInfo,
-  IconBox,
-  IconSignOut,
-} from "@/components/icons/Icons";
 import { useDemoStore } from "@/store/useDemoStore";
+import { useAllProducts } from "@/store/selectors";
+import { getPort } from "@/data/ports";
 
 export default function AccountPage() {
   const account = useDemoStore((s) => s.buyerAccount);
   const updateBuyerAccount = useDemoStore((s) => s.updateBuyerAccount);
   const portId = useDemoStore((s) => s.portId);
+  const savedIds = useDemoStore((s) => s.savedProductIds);
+  const products = useAllProducts();
   const [editOpen, setEditOpen] = useState(false);
   const [deliverOpen, setDeliverOpen] = useState(false);
   const router = useRouter();
   const initials = account.name.split(" ").map((p) => p[0]).join("").slice(0, 2);
+  const port = getPort(portId);
+  const savedProducts = savedIds.map((id) => products.find((p) => p.id === id)).filter((p) => !!p);
 
   return (
     <div>
       <div className="flex items-center justify-between h-14 px-4 border-b border-line lg:hidden">
-        <h1 className="text-[22px] font-extrabold">Account</h1>
-        <IconBell className="w-6 h-6" />
+        <h1 className="ds-heading text-[20px]">Account</h1>
+        <Bell size={22} />
       </div>
 
       <div className="max-w-[720px] mx-auto px-4 lg:px-6 py-4 lg:py-8">
@@ -46,38 +53,59 @@ export default function AccountPage() {
             </span>
             <div>
               <p className="font-bold text-lg text-ink">{account.name}</p>
-              <p className="text-muted text-[13px]">{account.company}, {account.city}</p>
+              <p className="text-muted text-[13px] flex items-center gap-1.5">
+                <span className={`fi fi-${port.iso2} w-4 h-3 shrink-0`} aria-hidden />
+                {account.company}, {account.city}
+              </p>
             </div>
           </div>
           <button onClick={() => setEditOpen(true)} className="text-action font-bold">Edit</button>
         </div>
 
+        {savedProducts.length > 0 && (
+          <div className="border border-line mt-2 mb-2 p-4">
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="ds-heading text-[15px] flex items-center gap-2">
+                <Heart size={16} weight="fill" className="text-action" /> Saved
+              </h2>
+              <span className="text-muted text-[13px]">{savedProducts.length}</span>
+            </div>
+            <div className="grid grid-cols-4 gap-2">
+              {savedProducts.map((p) => (
+                <Link key={p!.id} href={`/p/${p!.id}`} className="relative aspect-square bg-page overflow-hidden">
+                  <ProductPhoto product={p!} sizes="80px" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
         <Section>
-          <Row icon={IconHeart} label="Saved products" value="4" href="/account" />
-          <Row icon={IconClock} label="Recently viewed" value="12" href="/account" />
-          <Row icon={IconDocument} label="Invoices and documents" value="3" href="/orders" />
+          <Row icon={ClockCounterClockwise} label="Recently viewed" value="12" href="/account" />
+          <Row icon={BookmarkSimple} label="Saved searches" value="1" href="/c/cars" />
+          <Row icon={FileText} label="Invoices and documents" value="3" href="/orders" />
         </Section>
 
         <p className="text-muted text-[13px] font-bold px-1 mt-6 mb-2">Settings</p>
         <Section>
           <button onClick={() => setDeliverOpen(true)} className="w-full flex items-center gap-3 px-4 py-4 text-left">
-            <IconShield className="w-5 h-5 shrink-0" />
+            <span className={`fi fi-${port.iso2} w-5 h-3.5 shrink-0`} aria-hidden />
             <span className="flex-1 font-bold text-ink">Deliver to</span>
-            <span className="text-muted">{portId === "jebel-ali" ? "UAE, Jebel Ali" : portId}</span>
-            <IconChevronRight className="w-4 h-4 text-muted" />
+            <span className="text-muted">{port.country}, {port.city}</span>
+            <CaretRight size={16} className="text-muted" />
           </button>
-          <Row icon={IconGrid} label="Language" value="English" href="/account" />
-          <Row icon={IconCard} label="Currency" value="USD" href="/account" />
-          <Row icon={IconBell} label="Messages" value="Email" href="/account" />
+          <Row icon={Globe} label="Language" value="English" href="/account" />
+          <Row icon={CreditCard} label="Currency" value="USD" href="/account" />
+          <Row icon={Bell} label="Messages" value="Email" href="/account" />
         </Section>
 
         <p className="text-muted text-[13px] font-bold px-1 mt-6 mb-2">Help</p>
         <Section>
-          <Row icon={IconInfo} label="How it works" href="/how-it-works" />
-          <Row icon={IconDocument} label="Questions and contact" href="/contact" />
-          <Row icon={IconBox} label="Sell on SAFE TRADING" href="/seller/apply" />
+          <Row icon={Info} label="How it works" href="/how-it-works" />
+          <Row icon={FileText} label="Questions and contact" href="/contact" />
+          <Row icon={Package} label="Sell on SAFE TRADING" href="/seller/apply" />
           <button onClick={() => router.push("/")} className="w-full flex items-center gap-3 px-4 py-4 text-left">
-            <IconSignOut className="w-5 h-5 shrink-0" />
+            <SignOut size={20} className="shrink-0" />
             <span className="flex-1 font-bold text-ink">Sign out</span>
           </button>
         </Section>
@@ -122,17 +150,17 @@ function Row({
   value,
   href,
 }: {
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<{ size?: number; className?: string }>;
   label: string;
   value?: string;
   href: string;
 }) {
   return (
     <Link href={href} className="flex items-center gap-3 px-4 py-4">
-      <Icon className="w-5 h-5 shrink-0" />
+      <Icon size={20} className="shrink-0" />
       <span className="flex-1 font-bold text-ink">{label}</span>
       {value && <span className="text-muted">{value}</span>}
-      <IconChevronRight className="w-4 h-4 text-muted" />
+      <CaretRight size={16} className="text-muted" />
     </Link>
   );
 }

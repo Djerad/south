@@ -82,7 +82,7 @@ export function GlassSearchBar({
           onFocus={() => setOpen(true)}
           placeholder={placeholder}
           className={[
-            "flex-1 bg-transparent outline-none px-3 text-ink placeholder:text-ink/60",
+            "flex-1 min-w-0 bg-transparent outline-none px-3 text-ink placeholder:text-ink/60",
             isFloating ? "text-base lg:text-lg" : "text-[15px]",
           ].join(" ")}
         />

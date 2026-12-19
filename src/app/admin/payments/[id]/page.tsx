@@ -71,11 +71,11 @@ export default function AdminPaymentConfirmPage({ params }: { params: Promise<{ 
           <div className="border border-ink p-5">
             <div className="flex items-center gap-4 mb-5 pb-5 border-b border-line">
               <ProductImage product={product} className="w-16 h-16 bg-page p-1 shrink-0" />
-              <div className="flex-1">
-                <p className="font-bold text-lg">
+              <div className="flex-1 min-w-0">
+                <p className="font-bold text-lg truncate">
                   {order.quantity > 1 ? `${order.quantity} ${product.title.toLowerCase()}` : product.title}
                 </p>
-                <p className="text-muted text-[13px]">{product.kind === "cosmetic" ? product.size : ""} · {product.category === "cars" ? "Demo Motors" : "Demo Beauty"} to {port.city}</p>
+                <p className="text-muted text-[13px] truncate">{product.kind === "cosmetic" ? product.size : ""} · {product.category === "cars" ? "Demo Motors" : "Demo Beauty"} to {port.city}</p>
               </div>
               <div className="text-right shrink-0">
                 <p className="text-muted text-[13px]">Buyer must pay</p>

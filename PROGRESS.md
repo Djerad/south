@@ -1,76 +1,89 @@
-# Progress — 46 pictures
+# Progress — redesign v2
 
-Legend: `[x]` built from the picture. `(screenshot-verified)` = also captured
-with Playwright at the picture's own size and compared side by side this
-session.
+The old 46-picture checklist (v1) is retired — the brief says those pictures
+are no longer the target. This tracks the redesign instead, against the
+`CLAUDE.md`/`DESIGN_SYSTEM.md` v2 rules and the brief's own section-14 phases.
 
-## PC (10)
+## Phase 0 — foundation (done)
 
-- [x] pc/01_home.png (screenshot-verified)
-- [x] pc/02_home_lower_part.png (screenshot-verified)
-- [x] pc/03_catalogue.png
-- [x] pc/04_product.png (screenshot-verified)
-- [x] pc/05_quotation.png (screenshot-verified via full flow)
-- [x] pc/06_seller_dashboard.png (screenshot-verified)
-- [x] pc/07_admin_overview.png
-- [x] pc/08_admin_approvals.png
-- [x] pc/09_admin_quotation_builder.png (screenshot-verified via full flow)
-- [x] pc/10_admin_confirm_payment.png (screenshot-verified via full flow)
+- [x] CLAUDE.md and DESIGN_SYSTEM.md rewritten for v2
+- [x] Real assets inventoried, identified and organized into
+      `public/images/{cars,parts,cosmetics,banners,logo}` — see
+      MISSING_IMAGES.md for the honest per-category count and every gap
+- [x] Logo cropped (never redrawn) into a full lockup + a square icon mark;
+      `src/app/icon.png` favicon set from it
+- [x] Archivo heading font (`axes: ["wdth"]`) + `.ds-heading` utility
+- [x] `@phosphor-icons/react` + `flag-icons` installed; old hand-drawn
+      `Icons.tsx`/`Car.tsx`/`ProductImage.tsx` **not yet deleted** — still
+      used by pages not yet rebuilt this pass (product page, seller
+      pages, a few admin sub-pages) — see "Not yet redesigned" below
+- [x] Glass search bar + floating-panel shadow recipe (`.glass-bar`,
+      `.glass-panel`), CSS-only endless-row marquee, duotone icon split
+      (`.icon-duo`)
+- [x] 15-country port/flag data (`src/data/ports.ts`), first-visit
+      time-zone guess (`src/lib/geo.ts`, `GeoInit`)
+- [x] Product data schema upgraded with `photos`, trim/drive/seats/options
+      (cars), brand/skinType/expiry (cosmetics), condition/side (parts) —
+      all existing IDs preserved so the interactive demo route still works
 
-## Phone — buyer (20)
+## Phase 1 — Home, Catalogue, Admin (done, per the brief's mandatory stop)
 
-- [x] 1_buyer_01_home.png (screenshot-verified)
-- [x] 1_buyer_02_home_lower_part.png (screenshot-verified)
-- [x] 1_buyer_03_browse.png
-- [x] 1_buyer_04_deliver_to.png
-- [x] 1_buyer_05_catalogue.png
-- [x] 1_buyer_06_filters.png
-- [x] 1_buyer_07_product_car.png (screenshot-verified)
-- [x] 1_buyer_08_product_lower_part.png (screenshot-verified)
-- [x] 1_buyer_09_product_part.png
-- [x] 1_buyer_10_product_cosmetic.png
-- [x] 1_buyer_11_request_a_quotation.png (screenshot-verified via full flow)
-- [x] 1_buyer_12_create_an_account.png (screenshot-verified via full flow)
-- [x] 1_buyer_13_request_sent.png (screenshot-verified via full flow)
-- [x] 1_buyer_14_quotes.png (screenshot-verified via full flow)
-- [x] 1_buyer_15_quotation.png
-- [x] 1_buyer_16_pay_by_transfer.png (screenshot-verified via full flow)
-- [x] 1_buyer_17_orders.png
-- [x] 1_buyer_18_order_tracking.png (screenshot-verified via full flow)
-- [x] 1_buyer_19_account.png
-- [x] 1_buyer_20_empty_page.png
+- [x] Home: 4-slide auto-rotating banner (progress lines, swipe, pause,
+      slow zoom, staggered headline), floating glass search bar, endless
+      two-direction car-model row, asymmetric new-arrivals grid, body-type
+      tiles (one large + stacked smaller), cosmetics brand row (clean
+      text wordmarks — no logo files supplied), popular cosmetics,
+      price-to-your-port (flag picker + animated route + live totals),
+      sell-with-us band
+- [x] Catalogue (`/c/[category]`): make/model/price-slider/year/fuel/
+      body/gearbox/drive/colour-swatch/verified/inspected filters, all in
+      the URL, removable chips, "remove X to see results" when empty,
+      save-this-search toggle, real photos via `ProductCard`
+- [x] Admin dashboard: d3-geo/world-atlas dark route map with animated
+      ship markers (hover tooltip, click-through), unified work queue,
+      custom-SVG 30-day sales chart with prior-month line, request-to-
+      delivery funnel with per-step loss, best models (real photos),
+      buyers by country (flags), latest activity, Ctrl+K quick search
+- [x] Screenshots reviewed at 390 and 1440px; fixed on review: missing
+      mobile app bar on Home, car-colour-swatch tokens that had been
+      dropped from `globals.css` (silently rendering blank), a duplicate
+      React key crash in the world map, a stray `setState`-in-effect lint
+      error, and two flex/overflow bugs (`min-w-0` on the glass search
+      input and the admin payment summary row)
 
-## Phone — seller (10)
+## Phase 2 — buyer dashboard pages (done this round, by request)
 
-- [x] 2_seller_01_apply_to_sell.png
-- [x] 2_seller_02_dashboard.png (screenshot-verified)
-- [x] 2_seller_03_listings.png
-- [x] 2_seller_04_add_category.png
-- [x] 2_seller_05_add_photos.png
-- [x] 2_seller_06_add_details.png
-- [x] 2_seller_07_add_price.png
-- [x] 2_seller_08_orders.png (screenshot-verified via full flow)
-- [x] 2_seller_09_add_tracking.png (screenshot-verified via full flow)
-- [x] 2_seller_10_earnings.png
+- [x] Orders list: wide rows (desktop) with real photo, a Korea→
+      destination `RouteLine` (flags + ship-position dot), status, one
+      next action; stacks on mobile
+- [x] Order tracking: full-width dark `RouteMap` (same map engine as
+      admin, single highlighted route + animated ship), big arrival-date
+      headline, line-by-line history with a pulsing current marker,
+      documents
+- [x] Account: company header with flag, real saved-products photo grid,
+      settings/help sections with Phosphor icons
 
-## Phone — admin (6)
+## Not yet redesigned (still on the v1 look / old components)
 
-- [x] 3_admin_01_overview.png
-- [x] 3_admin_02_menu.png
-- [x] 3_admin_03_approvals.png
-- [x] 3_admin_04_quotation_builder.png (screenshot-verified via full flow)
-- [x] 3_admin_05_confirm_a_payment.png (screenshot-verified via full flow)
-- [x] 3_admin_06_audit_log.png (screenshot-verified via full flow)
+Per the brief's own phasing, these come after sections 1–2 above and
+haven't been touched this pass: `/login`, `/signup`, `/verify`,
+`/forgot-password` (don't exist yet), the product page (`/p/[id]`, still
+uses the old `ProductImage`/condition-map-free layout), Quotes list/detail
+(no side-by-side comparison yet), seller pages (dashboard, listings, add
+product, orders, tracking, earnings — still the old icon set), and the
+admin approvals/quotations/payments/log sub-pages (functional, real data,
+but not yet reskinned with real photos + Phosphor + the new table/chart
+treatment). `Car.tsx`, `src/components/product/icons.tsx` and the old
+`Icons.tsx` stay until every page using them is migrated — deleting them
+now would break those pages.
 
-## Cross-cutting
+## Verification run this session
 
-- [x] `/kit` matches `design_kit.png` (screenshot-verified)
-- [x] Full route works after a fresh load: seller adds a car → admin
-      approves → appears in catalogue → buyer requests a quotation → seller
-      confirms → admin edits prices and sends → buyer accepts → pays → admin
-      confirms the transfer → seller adds tracking → buyer follows the
-      order. Verified end to end with Playwright, zero console/page errors.
-- [x] 360 / 390 / 768 / 1024 / 1120 / 1440 px responsive breakpoints — zero
-      horizontal-overflow issues across every route (automated sweep)
+- [x] `tsc --noEmit`, `npm run lint`, `npm run build` all clean
+- [x] 360/390/768/1024/1120/1440px — zero horizontal-overflow (automated
+      sweep across every route)
 - [x] Zero console/page errors across every route (automated sweep)
-- [x] `npm run build` + `npm run lint` + `tsc --noEmit` all pass
+- [x] Full demo route re-verified end to end after the data-schema change
+      (seller adds → admin approves → buyer requests → seller confirms →
+      admin sends → buyer accepts → pays → admin confirms → seller ships →
+      buyer tracks), driven live through the real UI
